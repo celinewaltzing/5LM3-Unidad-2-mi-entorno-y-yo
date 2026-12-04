@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5LM3 Pasaporte - Unidad 2 La familia</title><style>:root{--cover:#7b1e2e;--cover2:#5a1421;--gold:#e0b04a;--paper:#fbf5e6;--paper2:#f2e8d0;--ink:#2b2420;--soft:#6b5f55;--ok:#2e7d4f;--okbg:#e4f3ea;--ko:#c0392b;--kobg:#fbe7e4;--blue:#2a4d8f;--line:#d9ccb0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9dfc8;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h2,h3{font-family:Georgia,"Times New Roman",serif;margin:.2em 0 .5em}
+h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:.4em 0}
+.small{font-size:.88rem;color:var(--soft)}
+.center{text-align:center}
+.cover{background:linear-gradient(160deg,var(--cover),var(--cover2));color:#fff;border-radius:16px;padding:22px 18px;text-align:center;border:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.25);margin-bottom:12px}
+.crest{font-size:2.2rem;color:var(--gold);line-height:1}
+.ctitle{font-family:Georgia,serif;font-size:1.7rem;font-weight:bold;letter-spacing:.04em;margin-top:4px}
+.csub{color:#f3d9a0;font-size:1rem;margin-top:2px}
+.cwho{margin-top:10px;background:rgba(255,255,255,.14);display:inline-block;padding:4px 14px;border-radius:99px;font-size:.95rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+label{display:block;margin:10px 0;font-weight:600;font-size:.95rem}
+input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;margin-top:4px;font-size:16px}
+input:focus{outline:none;border-color:var(--blue)}
+.ans{font-size:1.15rem}
+.err{color:var(--ko);font-weight:600;min-height:1.2em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-weight:700;background:var(--cover);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;min-height:46px}
+.btn:hover{background:var(--cover2)}
+.btn.big{width:100%;font-size:1.1rem}
+.btn.ghost{background:#fff;color:var(--cover);border:2px solid var(--cover)}
+.btn.danger{background:var(--ko)}
+.link{background:none;border:0;color:var(--soft);font:inherit;cursor:pointer;padding:4px 0}
+.prog{display:flex;align-items:center;gap:10px}
+.prog span{white-space:nowrap;font-weight:700}
+.progbar{flex:1;height:14px;background:var(--paper2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.progbar.thin{height:8px;margin:4px 0 10px}
+.progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#c98a1a);transition:width .3s}
+.grid{display:grid;gap:10px;margin-bottom:12px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;width:100%;min-height:78px}
+.card:hover{border-color:var(--cover)}
+.card.done{border-color:var(--ok);background:#f3faf5}
+.card.final{border-style:dashed}
+.card.locked{opacity:.55;cursor:not-allowed}
+.cemoji{font-size:2rem;flex:0 0 auto}
+.ctxt{flex:1;min-width:0}
+.ctxt b{display:block;font-family:Georgia,serif;font-size:1.05rem}
+.ctxt small{display:block;color:var(--soft);font-size:.85rem}
+.ctxt em{display:block;font-style:normal;font-size:.82rem;color:var(--blue);font-weight:600;margin-top:2px}
+.stamp{flex:0 0 auto;width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;text-align:center}
+.stamp.off{border:2px dashed var(--line);color:var(--soft);font-size:.8rem}
+.stamp.on{border:3px double var(--cover);color:var(--cover);font-weight:800;letter-spacing:.06em;background:rgba(123,30,46,.06);animation:pop .5s ease-out}
+.stamp.on b{font-size:.62rem;font-weight:700}
+.stamp.big{width:110px;height:110px;margin:8px auto;font-size:1rem}
+.stamp.big b{font-size:.8rem}
+@keyframes pop{0%{transform:scale(2.4) rotate(-20deg);opacity:0}70%{transform:scale(.92)}100%{opacity:1}}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--soft);font-size:.95rem}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qtext{font-size:1.15rem;margin-bottom:12px}
+.ctx{background:#fff;border-left:4px solid var(--gold);padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:.95rem;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--kobg);border-color:var(--ko)}
+.opt:disabled{cursor:default}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.key{font:inherit;font-size:1.05rem;min-width:40px;height:40px;background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.key:hover{border-color:var(--blue)}
+.hint{color:var(--blue);font-weight:600;margin-top:8px;min-height:1.2em;letter-spacing:.05em}
+.tilezone,.tilebank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:10px;min-height:56px}
+.tilezone{background:#fff;border:2px dashed var(--line);margin-bottom:10px}
+.tilebank{background:var(--paper2)}
+.tile{font:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:42px}
+.tile.in{border-color:var(--blue)}
+.ph{color:var(--soft);font-size:.9rem;align-self:center}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--kobg);border-color:var(--ko)}
+.corr{color:var(--ok)}
+.ex{margin-top:6px;font-size:.92rem;color:var(--soft)}
+.bigscore{font-family:Georgia,serif;font-size:2.4rem;font-weight:bold;margin:6px 0}
+.bigscore small{font-size:1rem}
+.bigscore.ok{color:var(--ok)}.bigscore.ko{color:var(--cover)}
+.msg{font-size:1.1rem}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{padding:8px 0;border-bottom:1px solid var(--line)}
+.rev li:last-child{border:0}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;word-break:break-all;background:#fff;border:2px dashed var(--cover);border-radius:10px;padding:14px;text-align:center;font-weight:700;margin:10px 0;user-select:all}
+.foot{text-align:center;margin-top:18px}
+.foot a{color:var(--soft);font-size:.8rem;text-decoration:none}
+@media(max-width:480px){body{font-size:16px}.stamp{width:58px;height:58px}.ctitle{font-size:1.4rem}}
+@media print{body{background:#fff}.foot,.btn,.key{display:none}}
+
+.qhead .btn.small{min-height:38px;padding:6px 12px;font-size:.9rem}
+.qtitle{font-family:Georgia,serif;font-weight:bold;color:var(--cover);margin:6px 0 2px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matchgrid button.m{display:block;width:100%;font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:46px}
+.matchgrid button.m.sel{box-shadow:0 0 0 3px var(--gold)}
+.m.pair.c0{background:#fde8e8;border-color:#d9534f}.m.pair.c1{background:#e6f0fd;border-color:#2a6fdb}
+.m.pair.c2{background:#e6f6ea;border-color:#2e9e57}.m.pair.c3{background:#fdf3d9;border-color:#d99a1a}
+.m.pair.c4{background:#efe6fb;border-color:#7b4fc7}.m.pair.c5{background:#e1f5f5;border-color:#1c9a9a}
+small{font-weight:400;color:var(--soft)}
+</style></head><body><div id="app"></div><noscript>Ce jeu a besoin de JavaScript.</noscript><script>
+/* ===== Aides de construction des questions ===== */
+var H = (function () {
+  function arr(a) { return [].concat(a); }
+  var PRN = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas / ustedes'];
+  var END = {
+    ar: ['o', 'as', 'a', 'amos', 'áis', 'an'],
+    er: ['o', 'es', 'e', 'emos', 'éis', 'en'],
+    ir: ['o', 'es', 'e', 'imos', 'ís', 'en']
+  };
+  return {
+    /* réponse tapée */
+    T: function (q, a, o) { o = o || {}; return { t: 'typed', q: q, a: arr(a), conj: o.conj, optart: o.optart, strict: o.strict, ex: o.ex }; },
+    /* choix multiple : a = bonne réponse (texte) */
+    M: function (q, opts, a, ex) { return { t: 'mcq', q: q, opts: opts, a: a, ex: ex }; },
+    /* association : pairs = [[gauche, droite], …] ; k paires tirées au hasard à chaque essai */
+    X: function (q, pairs, k) { return { t: 'match', q: q, pairs: pairs, k: k || 4 }; },
+    /* mots à remettre dans l’ordre */
+    W: function (q, words, a, alt) { return { t: 'tiles', q: q, words: words, a: a, alt: alt || [] }; },
+    /* choix multiple dont les mauvaises réponses sont tirées d’une liste */
+    P: function (q, correct, pool, ex, n) {
+      var bad = pool.filter(function (x) { return x !== correct; });
+      for (var i = bad.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = bad[i]; bad[i] = bad[j]; bad[j] = t; }
+      return { t: 'mcq', q: q, opts: [correct].concat(bad.slice(0, (n || 4) - 1)), a: correct, ex: ex, dyn: true };
+    },
+    /* formes régulières */
+    reg: function (inf) {
+      var st = inf.slice(0, -2), e = END[inf.slice(-2)];
+      return e.map(function (x) { return st + x; });
+    },
+    /* conjugaison : une question par personne */
+    conj: function (inf, forms, extra) {
+      return forms.map(function (f, i) {
+        return { t: 'typed', q: 'Conjugue au présent : <b>' + PRN[i] + '</b> + <b>' + inf + '</b>' + (extra || ''), a: arr(f), conj: 1 };
+      });
+    },
+    flat: function (lists) { return [].concat.apply([], lists); }
+  };
+})();
+
+/* ===== DONNÉES : UNIDAD 2 — LA FAMILIA, EL FÍSICO, EL PRESENTE ===== */
+var T = H.T, M = H.M, W = H.W, P = H.P;
+
+/* ---- 1. La familia ---- */
+var FAM = [
+  ['arrière-arrière-grand-père', 'el tatarabuelo'], ['arrière-grand-père', 'el bisabuelo'], ['grand-père', 'el abuelo'], ['grand-mère', 'la abuela'],
+  ['père', 'el padre'], ['mère', 'la madre'], ['fils', 'el hijo'], ['fille (enfant)', 'la hija'], ['frère', 'el hermano'], ['sœur', 'la hermana'],
+  ['oncle', 'el tío'], ['tante', 'la tía'], ['neveu', 'el sobrino'], ['nièce', 'la sobrina'], ['cousin', 'el primo'], ['cousine', 'la prima'],
+  ['beau-père (père du conjoint)', 'el suegro'], ['belle-mère (mère du conjoint)', 'la suegra'], ['gendre', 'el yerno'], ['belle-fille (femme du fils)', 'la nuera'],
+  ['beau-frère', 'el cuñado'], ['belle-sœur', 'la cuñada'], ['petit-fils', 'el nieto'], ['petite-fille', 'la nieta'], ['parrain', 'el padrino'],
+  ['marraine', 'la madrina'], ['filleul', 'el ahijado'], ['filleule', 'la ahijada']
+];
+var famVoc = FAM.map(function (f) { return T('En espagnol (avec l’article) : <b>' + f[0] + '</b>', [f[1]]); });
+famVoc.push(T('En espagnol (avec l’article) : <b>mari</b>', ['el marido', 'el esposo']));
+famVoc.push(T('En espagnol (avec l’article) : <b>épouse / femme</b>', ['la esposa', 'la mujer']));
+var famPl = [
+  T('Les <b>grands-parents</b> :', ['los abuelos']), T('Les <b>parents</b> (père et mère) :', ['los padres']), T('Les <b>enfants</b> (fils et filles) :', ['los hijos']),
+  T('Les <b>oncles et tantes</b> :', ['los tíos']), T('Les <b>cousins</b> :', ['los primos']), T('Les <b>frères et sœurs</b> :', ['los hermanos']),
+  T('Les <b>petits-enfants</b> :', ['los nietos']), T('Les <b>beaux-parents</b> :', ['los suegros']), T('Les <b>beaux-frères / belles-sœurs</b> :', ['los cuñados']),
+  T('Les <b>neveux et nièces</b> :', ['los sobrinos'])
+];
+var famRel = [
+  T('El padre de mi madre es mi ___.', ['abuelo']), T('La madre de mi padre es mi ___.', ['abuela']), T('La hermana de mi padre es mi ___.', ['tía']),
+  T('El hijo de mi tío es mi ___.', ['primo']), T('La hija de mi tía es mi ___.', ['prima']), T('El hijo de mi hermano es mi ___.', ['sobrino']),
+  T('La hija de mi hermana es mi ___.', ['sobrina']), T('Los hijos de mis hijos son mis ___.', ['nietos']), T('El marido de mi hermana es mi ___.', ['cuñado']),
+  T('El hermano de mi esposa es mi ___.', ['cuñado']), T('La madre de mi marido es mi ___.', ['suegra']), T('El padre de mi esposa es mi ___.', ['suegro']),
+  T('La esposa de mi hijo es mi ___.', ['nuera']), T('El marido de mi hija es mi ___.', ['yerno']), T('El padre de mi abuelo es mi ___.', ['bisabuelo'])
+];
+var famEstado = [
+  M('Son mari est mort : elle est…', ['viuda', 'viudo', 'soltera', 'casado'], 'viuda', 'Estar viudo/a = être veuf / veuve.'),
+  M('Ils ne sont plus mariés (séparés légalement) : il est…', ['divorciado', 'soltero', 'casado', 'viudo'], 'divorciado'),
+  M('Elle n’est pas mariée : elle est…', ['soltera', 'casada', 'viuda', 'divorciado'], 'soltera'),
+  M('Il est marié : il est…', ['casado', 'soltero', 'viudo', 'novio'], 'casado'),
+  M('Comment dit-on « <b>avoir un petit ami</b> » ?', ['Tener un novio', 'Estar un novio', 'Ser un novio', 'Llevar un novio'], 'Tener un novio', 'On dit : <i>tener un novio / una novia</i>.'),
+  M('« Estar casado/a » se dit pour…', ['être marié(e)', 'être célibataire', 'être veuf', 'être divorcé'], 'être marié(e)')
+];
+
+/* ---- 2. Posesivos ---- */
+var posTyped = [
+  T('Yo tengo un jersey rojo ⇒ <b>___</b> jersey es rojo.', ['Mi']), T('Tú tienes una casa grande ⇒ <b>___</b> casa es grande.', ['Tu']),
+  T('Nosotros tenemos una noticia muy buena ⇒ <b>___</b> noticia es muy buena.', ['Nuestra']), T('Vosotros tenéis una familia simpática ⇒ <b>___</b> familia es simpática.', ['Vuestra']),
+  T('Ustedes tienen dos amigos franceses ⇒ <b>___</b> amigos son franceses.', ['Sus']), T('Ellas tienen una profesión interesante ⇒ <b>___</b> profesión es interesante.', ['Su']),
+  T('¿Usted tiene una profesora nueva? ⇒ ¿<b>___</b> profesora es nueva?', ['Su']), T('Él tiene dos compañeras argentinas ⇒ <b>___</b> compañeras son argentinas.', ['Sus']),
+  T('Nosotros tenemos un coche pequeño ⇒ <b>___</b> coche es pequeño.', ['Nuestro']), T('Carmen tiene un trabajo muy estresante ⇒ <b>___</b> trabajo es muy estresante.', ['Su']),
+  T('El bolígrafo es negro. (de nosotros) ⇒ <b>___</b> bolígrafo es negro.', ['Nuestro']), T('Las hijas de Ana y Luis viven en Madrid ⇒ <b>___</b> hijas viven en Madrid.', ['Sus']),
+  T('¿Las camas son cómodas? (de ustedes) ⇒ ¿<b>___</b> camas son cómodas?', ['Sus']), T('Los juguetes de mis hermanos son estos ⇒ Estos son <b>___</b> juguetes.', ['sus']),
+  T('Los amigos hablan inglés. (de vosotros) ⇒ <b>___</b> amigos hablan inglés.', ['Vuestros']), T('Esta es la familia de Irene ⇒ Esta es <b>___</b> familia.', ['su']),
+  T('Los zapatos son blancos. (de ti) ⇒ <b>___</b> zapatos son blancos.', ['Tus']), T('Estos son los libros de Alberto ⇒ Estos son <b>___</b> libros.', ['sus']),
+  T('¿La casa de tus padres es grande? ⇒ ¿<b>___</b> casa es grande?', ['Su']),
+  T('Después del nombre : « Este libro es ___ » (à moi)', ['mío']), T('Después del nombre : « Estas gafas son ___ » (à toi, féminin pluriel)', ['tuyas']),
+  T('Después del nombre : « La culpa es ___ » (à nous, féminin singulier)', ['nuestra']), T('Después del nombre : « Los zapatos son ___ » (à lui, masculin pluriel)', ['suyos'])
+];
+var posMcq = [
+  M('« Estos son ___ hermanos. » (de mí)', ['mis', 'mi', 'mío', 'mías'], 'mis', 'Le possessif s’accorde avec la <b>chose possédée</b>, pas avec le possesseur.'),
+  M('« ___ padres viven en Arlon. » (de nosotros)', ['Nuestros', 'Nuestro', 'Nuestras', 'Sus'], 'Nuestros'),
+  M('« ¿Dónde está ___ madre ? » (de ti)', ['tu', 'tus', 'tuya', 'su'], 'tu'),
+  M('« ___ hijas son simpáticas. » (de vosotros)', ['Vuestras', 'Vuestros', 'Vuestra', 'Sus'], 'Vuestras'),
+  M('« Ana y su hermano » : <i>su</i> peut se traduire par…', ['son / sa / leur', 'mon / ma', 'ton / ta', 'notre'], 'son / sa / leur'),
+  M('Quelle forme est correcte ?', ['mi hermana', 'mis hermana', 'mi hermanas', 'mio hermana'], 'mi hermana'),
+  M('Quelle forme est correcte ?', ['nuestras casas', 'nuestro casas', 'nuestras casa', 'nuestros casas'], 'nuestras casas'),
+  M('Quelle forme est correcte ?', ['tus amigos', 'tu amigos', 'tus amigo', 'tuyos amigos'], 'tus amigos')
+];
+
+/* ---- 3 & 4. Presente irregular ---- */
+var IR1 = [
+  ['pensar', ['pienso', 'piensas', 'piensa', 'pensamos', 'pensáis', 'piensan']], ['empezar', ['empiezo', 'empiezas', 'empieza', 'empezamos', 'empezáis', 'empiezan']],
+  ['cerrar', ['cierro', 'cierras', 'cierra', 'cerramos', 'cerráis', 'cierran']], ['querer', ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren']],
+  ['entender', ['entiendo', 'entiendes', 'entiende', 'entendemos', 'entendéis', 'entienden']], ['perder', ['pierdo', 'pierdes', 'pierde', 'perdemos', 'perdéis', 'pierden']],
+  ['preferir', ['prefiero', 'prefieres', 'prefiere', 'preferimos', 'preferís', 'prefieren']], ['sentir', ['siento', 'sientes', 'siente', 'sentimos', 'sentís', 'sienten']],
+  ['contar', ['cuento', 'cuentas', 'cuenta', 'contamos', 'contáis', 'cuentan']], ['recordar', ['recuerdo', 'recuerdas', 'recuerda', 'recordamos', 'recordáis', 'recuerdan']],
+  ['volver', ['vuelvo', 'vuelves', 'vuelve', 'volvemos', 'volvéis', 'vuelven']], ['poder', ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden']],
+  ['dormir', ['duermo', 'duermes', 'duerme', 'dormimos', 'dormís', 'duermen']], ['pedir', ['pido', 'pides', 'pide', 'pedimos', 'pedís', 'piden']],
+  ['repetir', ['repito', 'repites', 'repite', 'repetimos', 'repetís', 'repiten']], ['vestir', ['visto', 'vistes', 'viste', 'vestimos', 'vestís', 'visten']]
+];
+var ir1Conj = [];
+IR1.forEach(function (v) { ir1Conj = ir1Conj.concat(H.conj(v[0], v[1])); });
+var ir1Cloze = [
+  T('Yo ___ en español. (<i>pensar</i>)', ['pienso']), T('La clase ___ a las ocho. (<i>empezar</i>)', ['empieza']), T('Nosotros ___ la puerta. (<i>cerrar</i>)', ['cerramos']),
+  T('¿Tú ___ un café? (<i>querer</i>)', ['quieres']), T('Ellos no ___ la pregunta. (<i>entender</i>)', ['entienden']), T('Vosotros ___ la tele. (<i>preferir</i> : « vous préférez »)', ['preferís']),
+  T('Yo ___ a casa a las seis. (<i>volver</i>)', ['vuelvo']), T('¿___ tú venir mañana ? (<i>poder</i>)', ['Puedes']), T('Mi hermano ___ mucho. (<i>dormir</i>)', ['duerme']),
+  T('Nosotros ___ ocho horas. (<i>dormir</i>)', ['dormimos']), T('Yo ___ una pizza. (<i>pedir</i>)', ['pido']), T('El profesor ___ la lección. (<i>repetir</i>)', ['repite'])
+];
+var ir1Mcq = [
+  M('Le verbe <b>querer</b> fait quel changement vocalique ?', ['e → ie', 'o → ue', 'e → i', 'aucun'], 'e → ie'),
+  M('Le verbe <b>poder</b> fait quel changement vocalique ?', ['o → ue', 'e → ie', 'e → i', 'aucun'], 'o → ue'),
+  M('Le verbe <b>pedir</b> fait quel changement vocalique ?', ['e → i', 'e → ie', 'o → ue', 'aucun'], 'e → i'),
+  M('Le verbe <b>dormir</b> fait quel changement vocalique ?', ['o → ue', 'e → ie', 'e → i', 'aucun'], 'o → ue'),
+  M('Le verbe <b>pensar</b> fait quel changement vocalique ?', ['e → ie', 'o → ue', 'e → i', 'aucun'], 'e → ie'),
+  M('À quelles personnes la voyelle du radical <b>ne change pas</b> (ex. pensar) ?', ['nosotros et vosotros', 'yo et tú', 'él et ellos', 'à aucune'], 'nosotros et vosotros', 'Moyen mnémotechnique : « la botte » — le changement a lieu partout sauf à nosotros et vosotros.'),
+  M('Quelle forme est correcte ?', ['pensamos', 'piensamos', 'pensemos', 'pienamos'], 'pensamos'),
+  M('Quelle forme est correcte ?', ['vuelven', 'volven', 'vuelvan', 'volvén'], 'vuelven'),
+  M('Quelle forme est correcte ?', ['empezáis', 'empiezáis', 'empezais', 'empezéis'], 'empezáis'),
+  M('Quelle forme est correcte ?', ['pedimos', 'pidimos', 'pedemos', 'pedamos'], 'pedimos')
+];
+
+var IR2 = [
+  ['coger', ['cojo', 'coges', 'coge', 'cogemos', 'cogéis', 'cogen']], ['conocer', ['conozco', 'conoces', 'conoce', 'conocemos', 'conocéis', 'conocen']],
+  ['dar', ['doy', 'das', 'da', 'damos', 'dais', 'dan']], ['hacer', ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen']],
+  ['traer', ['traigo', 'traes', 'trae', 'traemos', 'traéis', 'traen']], ['saber', ['sé', 'sabes', 'sabe', 'sabemos', 'sabéis', 'saben']],
+  ['salir', ['salgo', 'sales', 'sale', 'salimos', 'salís', 'salen']], ['poner', ['pongo', 'pones', 'pone', 'ponemos', 'ponéis', 'ponen']],
+  ['tener', ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen']], ['oír', ['oigo', 'oyes', 'oye', 'oímos', 'oís', 'oyen']],
+  ['decir', ['digo', 'dices', 'dice', 'decimos', 'decís', 'dicen']], ['ir', ['voy', 'vas', 'va', 'vamos', 'vais', 'van']],
+  ['ver', ['veo', 'ves', 've', 'vemos', 'veis', 'ven']], ['venir', ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen']],
+  ['seguir', ['sigo', 'sigues', 'sigue', 'seguimos', 'seguís', 'siguen']], ['ser', ['soy', 'eres', 'es', 'somos', 'sois', 'son']],
+  ['estar', ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están']]
+];
+var ir2Conj = [];
+IR2.forEach(function (v) { ir2Conj = ir2Conj.concat(H.conj(v[0], v[1])); });
+var ir2Cloze = [
+  T('¡Hola, Pedro! Ella ___ mi amiga María. (<i>ser</i>)', ['es']), T('Yo ___ en la cocina. (<i>estar</i>)', ['estoy']),
+  T('Yo ___ a las dos. (<i>salir</i>)', ['salgo']), T('¿A qué hora ___ tú ? (<i>salir</i>)', ['sales']),
+  T('Yo ___ que me equivoqué. (<i>saber</i>)', ['sé']), T('Yo te ___ una disculpa. (<i>dar</i>)', ['doy']),
+  T('Vosotros ___ el peligro y no os apartáis. (<i>ver</i>)', ['veis']), T('Tú ___ que la feria es hoy. (<i>decir</i>)', ['dices']),
+  T('Ellos ___ que es mañana. (<i>decir</i>)', ['dicen']), T('Yo ___ a ese supermercado el fin de semana. (<i>ir</i>)', ['voy']),
+  T('¿A cuál ___ tú ? (<i>ir</i>)', ['vas']), T('Yo ___ el plano si tú construyes el modelo. (<i>hacer</i>)', ['hago']),
+  T('Yo ___ este paquete para ti. (<i>traer</i>)', ['traigo']), T('¿Dónde lo ___ yo ? (<i>poner</i>)', ['pongo']),
+  T('Yo ___ a tu familia. (<i>conocer</i>)', ['conozco']), T('Mi mamá ___ las noticias en la radio. (<i>oír</i>)', ['oye']),
+  T('Nosotros ___ la verdad. (<i>decir</i>)', ['decimos']), T('Yo ___ el autobús. (<i>coger</i>)', ['cojo'])
+];
+var ir2Corr = [
+  T('Corrige la forme fausse : « Yo <s>seguo</s> con atención. » (<i>seguir</i>)', ['sigo']), T('Corrige la forme fausse : « ¿Tú <s>venes</s> al gimnasio ? » (<i>venir</i>)', ['vienes']),
+  T('Corrige la forme fausse : « Nosotros <s>tienemos</s> que trabajar. » (<i>tener</i>)', ['tenemos']), T('Corrige la forme fausse : « Él <s>day</s> su opinión. » (<i>dar</i>)', ['da']),
+  T('Corrige la forme fausse : « Tú <s>seres</s> una buena persona. » (<i>ser</i>)', ['eres']), T('Corrige la forme fausse : « Yo <s>conoce</s> a tu familia. » (<i>conocer</i>)', ['conozco']),
+  T('Corrige la forme fausse : « Ellos <s>poden</s> venir. » (<i>poder</i>)', ['pueden'])
+];
+var ir2Mcq = [
+  M('Quelle est la forme de <b>yo</b> du verbe <i>hacer</i> ?', ['hago', 'hazo', 'haco', 'hiero'], 'hago'),
+  M('Quelle est la forme de <b>yo</b> du verbe <i>conocer</i> ?', ['conozco', 'conoco', 'conuezco', 'conozo'], 'conozco'),
+  M('Quelle est la forme de <b>yo</b> du verbe <i>salir</i> ?', ['salgo', 'salo', 'sallo', 'sale'], 'salgo'),
+  M('Quelle est la forme de <b>yo</b> du verbe <i>saber</i> ?', ['sé', 'sabo', 'sepo', 'sabé'], 'sé'),
+  M('Quelle est la forme de <b>yo</b> du verbe <i>coger</i> ?', ['cojo', 'cogo', 'coijo', 'cuejo'], 'cojo', 'g + o → j + o pour garder le son [x].'),
+  M('Quelle forme est correcte pour <b>nosotros</b> + <i>ir</i> ?', ['vamos', 'imos', 'vemos', 'vamos a'], 'vamos'),
+  M('Quelle forme est correcte pour <b>ellos</b> + <i>oír</i> ?', ['oyen', 'oien', 'oigen', 'oen'], 'oyen')
+];
+
+/* ---- 5. Descripción física ---- */
+var FACE = [
+  ['le front', 'la frente'], ['le nez', 'la nariz'], ['la bouche', 'la boca'], ['les lèvres', 'los labios'], ['les dents', 'los dientes'], ['la langue', 'la lengua'],
+  ['les joues', 'las mejillas'], ['le menton', 'el mentón'], ['les oreilles', 'las orejas'], ['les sourcils', 'las cejas'], ['les cils', 'las pestañas'],
+  ['les taches de rousseur', 'las pecas'], ['le grain de beauté', 'el lunar'], ['la cicatrice', 'la cicatriz'], ['les cernes', 'las ojeras'],
+  ['les cheveux', 'el pelo'], ['les yeux', 'los ojos'], ['les lunettes', 'las gafas']
+];
+var fisVoc = FACE.map(function (f) { return T('En espagnol (avec l’article) : <b>' + f[0] + '</b>', [f[1]]); });
+var ADJ = [
+  ['grand (taille)', 'alto'], ['petit (taille)', 'bajo'], ['mince', 'delgado'], ['gros', 'gordo'], ['blond', 'rubio'], ['brun (cheveux)', 'moreno'],
+  ['roux', 'pelirrojo'], ['châtain', 'castaño'], ['chauve', 'calvo'], ['bouclé', 'rizado'], ['lisse / raide', 'liso'], ['long', 'largo'], ['court', 'corto'], ['jeune', 'joven']
+];
+var fisAdj = ADJ.map(function (a) { return T('Traduis (masculin singulier) : <b>' + a[0] + '</b>', [a[1]]); });
+fisAdj = fisAdj.concat([
+  T('Mi hermana es muy ___. (<i>alto</i>)', ['alta']), T('Mi madre es ___. (<i>rubio</i>)', ['rubia']), T('Mis primos son ___. (<i>delgado</i>)', ['delgados']),
+  T('Mi abuela es ___. (<i>bajo</i>)', ['baja']), T('Mi tía es ___. (<i>pelirrojo</i>)', ['pelirroja']), T('Elena es ___. (<i>castaño</i>)', ['castaña']),
+  T('Tiene los ojos ___. (<i>azul</i>)', ['azules']), T('Tiene los ojos ___. (<i>verde</i>)', ['verdes']), T('Tiene los ojos ___. (<i>marrón</i>)', ['marrones']),
+  T('Sus ojos son ___. (<i>negro</i>)', ['negros']), T('Mis primas son ___. (<i>rubio</i>)', ['rubias']), T('Las chicas son ___. (<i>moreno</i>)', ['morenas'])
+]);
+var fisVerbos = [
+  M('« Ana ___ los ojos verdes. »', ['tiene', 'es', 'está', 'lleva'], 'tiene', 'Pour dire ce qu’on possède (yeux, cheveux, âge) : <i>tener</i>.'),
+  M('« Pedro ___ alto. »', ['es', 'tiene', 'lleva', 'está'], 'es', 'Pour décrire une qualité permanente : <i>ser</i>.'),
+  M('« Carlos ___ treinta años. »', ['tiene', 'es', 'está', 'lleva'], 'tiene', 'L’âge : <i>tener</i>.'),
+  M('« Hoy Luis ___ una camisa azul. »', ['lleva', 'es', 'tiene', 'está'], 'lleva', 'Pour les vêtements : <i>llevar</i>.'),
+  M('« ¿Cuántos años ___ tu hermana ? »', ['tiene', 'es', 'está', 'lleva'], 'tiene'),
+  M('« Mi abuelo ___ calvo. »', ['es', 'tiene', 'lleva', 'hace'], 'es'),
+  M('« Ella ___ rubia y delgada. »', ['es', 'tiene', 'lleva', 'está'], 'es'),
+  P('Un monsieur adulte, c’est…', 'un señor', ['un señor', 'un niño', 'una chica', 'un bebé', 'una niña']),
+  P('Une jeune fille, c’est…', 'una chica', ['una chica', 'un señor', 'un niño', 'una señora', 'un anciano']),
+  P('Un petit garçon, c’est…', 'un niño', ['un niño', 'una señora', 'un señor', 'una chica', 'una anciana']),
+  P('Une dame adulte, c’est…', 'una señora', ['una señora', 'una niña', 'un chico', 'un señor', 'un bebé'])
+];
+var fisTiles = [
+  W('Remets en ordre : <i>Il est grand et mince</i>', ['y', 'alto', 'Es', 'delgado'], 'Es alto y delgado'),
+  W('Remets en ordre : <i>Elle a les cheveux longs et bouclés</i>', ['Tiene', 'largo', 'y', 'el', 'pelo', 'rizado'], 'Tiene el pelo largo y rizado'),
+  W('Remets en ordre : <i>Elle a les yeux verts</i>', ['verdes', 'Tiene', 'ojos', 'los'], 'Tiene los ojos verdes'),
+  W('Remets en ordre : <i>Ma sœur est blonde</i>', ['rubia', 'hermana', 'Mi', 'es'], 'Mi hermana es rubia'),
+  W('Remets en ordre : <i>Il porte des lunettes</i>', ['gafas', 'Lleva'], 'Lleva gafas'),
+  W('Remets en ordre : <i>Mon grand-père est chauve</i>', ['calvo', 'abuelo', 'es', 'Mi'], 'Mi abuelo es calvo'),
+  W('Remets en ordre : <i>Il a 30 ans</i>', ['treinta', 'años', 'Tiene'], 'Tiene treinta años')
+];
+
+/* ---- 6. Carácter ---- */
+var CHAR = [
+  ['no le gusta trabajar', 'vago'], ['reparte lo que tiene', 'generoso'], ['se mantiene en sus ideas', 'terco'], ['muestra cariño', 'cariñoso'],
+  ['solo piensa en sí mismo', 'egoísta'], ['siempre dice la verdad', 'sincero'], ['le cuesta relacionarse', 'tímido'],
+  ['es maleducado y no respeta a los demás', 'grosero'], ['siempre se siente muy infeliz', 'triste'], ['siempre está feliz', 'alegre'],
+  ['algunas veces tiene miedo', 'asustado'], ['no se pone nervioso, siempre permanece en calma', 'tranquilo'], ['no habla mucho', 'callado'],
+  ['no le gusta dar dinero', 'tacaño'], ['habla mucho', 'hablador']
+];
+var CHARW = CHAR.map(function (c) { return c[1]; });
+var carDef = CHAR.map(function (c) { return P('Alguien que… <b>' + c[0] + '</b> es…', c[1], CHARW); });
+var ANT = [['inteligente', 'estúpido'], ['educado', 'maleducado'], ['hipócrita', 'sincero'], ['pesimista', 'optimista'], ['extrovertido', 'introvertido'], ['enfadado', 'contento']];
+var ANTW = [];
+ANT.forEach(function (a) { ANTW.push(a[0]); ANTW.push(a[1]); });
+var carAnt = [];
+ANT.forEach(function (a) {
+  carAnt.push(P('Le contraire de <b>' + a[0] + '</b> :', a[1], ANTW, '', 4));
+  carAnt.push(P('Le contraire de <b>' + a[1] + '</b> :', a[0], ANTW, '', 4));
+});
+var carAcuerdo = [
+  T('Mi madre es muy ___. (<i>generoso</i>)', ['generosa']), T('Mis primos son ___. (<i>tímido</i>)', ['tímidos']), T('Ellas son muy ___. (<i>hablador</i>)', ['habladoras']),
+  T('Mi abuela es ___. (<i>terco</i>)', ['terca']), T('Las chicas son muy ___. (<i>alegre</i>)', ['alegres']), T('Mi hermana es ___. (<i>sincero</i>)', ['sincera']),
+  T('Mis amigos son ___. (<i>divertido</i>)', ['divertidos']), T('Mi tío es ___. (<i>tacaño</i>)', ['tacaño']), T('Mis hermanas son ___. (<i>cariñoso</i>)', ['cariñosas']),
+  T('Estos chicos son ___. (<i>egoísta</i>)', ['egoístas'])
+];
+var carTrad = [
+  T('Traduis : <b>timide</b>', ['tímido']), T('Traduis : <b>bavard</b>', ['hablador']), T('Traduis : <b>généreux</b>', ['generoso']), T('Traduis : <b>paresseux</b>', ['vago', 'perezoso']),
+  T('Traduis : <b>sincère</b>', ['sincero']), T('Traduis : <b>calme</b>', ['tranquilo']), T('Traduis : <b>radin</b>', ['tacaño']), T('Traduis : <b>têtu</b>', ['terco']),
+  T('Traduis : <b>silencieux (qui parle peu)</b>', ['callado']), T('Traduis : <b>drôle, amusant</b>', ['divertido']), T('Traduis : <b>grossier</b>', ['grosero']),
+  T('Traduis : <b>joyeux</b>', ['alegre']), T('Traduis : <b>affectueux</b>', ['cariñoso']), T('Traduis : <b>égoïste</b>', ['egoísta'])
+];
+
+/* ---- 7. La ropa y los colores ---- */
+var ROPA = [
+  ['la chemise', 'la camisa'], ['le t-shirt', 'la camiseta'], ['le pull', 'el jersey'], ['le pantalon', 'los pantalones'], ['la jupe', 'la falda'], ['la robe', 'el vestido'],
+  ['la veste', 'la chaqueta'], ['le manteau', 'el abrigo'], ['l’écharpe', 'la bufanda'], ['les chaussures', 'los zapatos'], ['les baskets', 'las zapatillas deportivas', 'las zapatillas'],
+  ['les sandales', 'las sandalias'], ['la casquette', 'la gorra'], ['les lunettes de soleil', 'las gafas de sol'], ['le sac à main', 'el bolso'],
+  ['les boucles d’oreille', 'los pendientes'], ['le survêtement', 'el chándal'], ['le sweat', 'la sudadera'], ['le jean', 'los vaqueros'], ['le bonnet', 'el gorro'],
+  ['le gilet sans manches', 'el chaleco'], ['le costume', 'el traje'], ['les moufles', 'las manoplas'], ['le maillot de bain', 'el traje de baño'],
+  ['le soutien-gorge', 'el sujetador'], ['la culotte', 'las bragas'], ['le caleçon', 'los calzoncillos']
+];
+var ropaVoc = ROPA.map(function (r) {
+  var ans = r.slice(1);
+  return T('En espagnol (avec l’article) : <b>' + r[0] + '</b>', ans, r[1] === 'los pantalones' ? { ex: 'En espagnol, <i>pantalones</i> s’emploie au pluriel.' } : {});
+});
+var COL = [['blanc', 'blanco'], ['noir', 'negro'], ['rouge', 'rojo'], ['bleu', 'azul'], ['vert', 'verde'], ['jaune', 'amarillo'], ['gris', 'gris'], ['marron', 'marrón'], ['rose', 'rosa'], ['orange', 'naranja'], ['violet', 'violeta'], ['doré', 'dorado']];
+var ropaCol = COL.map(function (c) { return T('La couleur <b>' + c[0] + '</b> (masculin singulier) :', [c[1]]); });
+var ropaAcu = [
+  T('Me gusta llevar pantalones ___. (<i>negro</i>)', ['negros']), T('Mi amiga me ofrece un jersey ___. (<i>marrón</i>)', ['marrón']),
+  T('Esas chicas llevan un vestido ___. (<i>rosa</i>)', ['rosa'], { ex: 'Les couleurs qui sont aussi des noms de fleurs ou de fruits (rosa, naranja, violeta…) ne s’accordent pas.' }),
+  T('Acabo de comprarle una camisa ___. (<i>amarillo claro</i>)', ['amarillo claro'], { ex: 'Les couleurs composées (amarillo claro, azul oscuro…) ne s’accordent pas.' }),
+  T('¡Qué bonito es su chaleco ___ ! (<i>naranja</i>)', ['naranja']), T('Esos jugadores llevan pantalones cortos ___. (<i>gris</i>)', ['grises']),
+  T('Mi vecino suele llevar vaqueros ___. (<i>azul oscuro</i>)', ['azul oscuro'], { ex: 'Les couleurs composées ne s’accordent pas.' }),
+  T('No me gusta planchar las camisas ___. (<i>blanco</i>)', ['blancas']), T('Tienes que lavar esa falda ___. (<i>violeta</i>)', ['violeta']),
+  T('Te sienta bien esa camiseta ___. (<i>negro</i>)', ['negra']), T('Llevo una chaqueta ___. (<i>verde</i>)', ['verde']), T('Llevo unos zapatos ___. (<i>azul</i>)', ['azules'])
+];
+var EXPR = [
+  ['estar sin blanca', 'Ne pas avoir d’argent'], ['quedarse en blanco', 'Ne pas savoir quoi dire'], ['pasar la noche en blanco', 'Ne pas dormir de la nuit'],
+  ['ponerse morado', 'Manger énormément'], ['poner verde a alguien', 'Dire du mal de quelqu’un en son absence'], ['ponerse colorado', 'Rougir'],
+  ['ser el príncipe azul', 'Être l’homme idéal'], ['ir de punta en blanco', 'Être très élégant']
+];
+var EXPRW = EXPR.map(function (e) { return e[1]; });
+var ropaExpr = EXPR.map(function (e) { return P('Que veut dire l’expression « <b>' + e[0] + '</b> » ?', e[1], EXPRW); });
+var POSN = [['me gusta', 'positive'], ['no me queda bien', 'négative'], ['es precioso', 'positive'], ['es muy mono', 'positive'], ['no está mal', 'positive'],
+  ['está muy bien de precio', 'positive'], ['no es nada caro', 'positive'], ['me interesa la moda', 'positive'], ['es elegante', 'positive'], ['no es cómodo', 'négative']];
+var ropaTienda = POSN.map(function (p) {
+  return M('Cette phrase est-elle positive ou négative ? « <b>' + p[0] + '</b> »', ['positive', 'négative'], p[1], p[0] === 'no es nada caro' ? '« No es nada caro » = il n’est pas cher du tout : c’est positif.' : (p[0] === 'no está mal' ? '« No está mal » = pas mal : c’est plutôt positif.' : ''));
+});
+ropaTienda = ropaTienda.concat([
+  M('« ¿Cuánto ___ estos zapatos ? »', ['cuestan', 'cuesta', 'cuestas', 'cuesto'], 'cuestan', 'Zapatos est pluriel : <i>cuestan</i>.'),
+  M('« ¿Cuánto ___ este jersey ? »', ['cuesta', 'cuestan', 'cuestas', 'cuestamos'], 'cuesta'),
+  M('Mira estos zapatos, son ___.', ['preciosos', 'precioso', 'preciosa', 'preciosas'], 'preciosos'),
+  M('Comment demander le prix de chaussures noires ?', ['¿Cuánto cuestan estos zapatos negros?', '¿Cuántos son estos zapatos negros?', '¿Cuál cuesta zapatos?', '¿Qué es zapatos negros?'], '¿Cuánto cuestan estos zapatos negros?')
+]);
+
+/* ---- 8. Demostrativos y pronombres ---- */
+var demMcq = [
+  M('Objet <b>près de moi</b>, masculin singulier : « ___ jersey »', ['este', 'ese', 'aquel', 'esta'], 'este'),
+  M('Objet <b>près de toi</b>, féminin singulier : « ___ camisa »', ['esa', 'esta', 'aquella', 'ese'], 'esa'),
+  M('Objets <b>loin de nous deux</b>, masculin pluriel : « ___ zapatos »', ['aquellos', 'esos', 'estos', 'aquellas'], 'aquellos'),
+  M('Objets <b>près de moi</b>, féminin pluriel : « ___ gafas »', ['estas', 'esas', 'aquellas', 'estos'], 'estas'),
+  M('Objet <b>loin</b>, féminin singulier : « ___ falda de allí »', ['aquella', 'esa', 'esta', 'aquel'], 'aquella'),
+  M('Objets <b>près de toi</b>, masculin pluriel : « ___ pantalones »', ['esos', 'estos', 'aquellos', 'esas'], 'esos'),
+  M('Dans « ¿Cuánto cuesta ___ bolso ? » le client montre le sac que <b>tient le vendeur</b> (près du vendeur).', ['ese', 'este', 'aquel', 'esta'], 'ese'),
+  M('Quelle forme est correcte ?', ['estos libros', 'este libros', 'esta libros', 'estas libros'], 'estos libros'),
+  M('Quelle forme est correcte ?', ['aquellas chicas', 'aquellos chicas', 'aquella chicas', 'aquel chicas'], 'aquellas chicas'),
+  M('« Me gusta este jersey, ¿puedo ___ ? »', ['probármelo', 'me lo probar', 'probarlo me', 'lo probarme'], 'probármelo', 'Avec l’infinitif, les pronoms se collent derrière : probar + me + lo → <i>probármelo</i> (accent écrit).'),
+  M('Veo ___ mis padres.', ['a', 'de', 'en', '(rien)'], 'a', 'Quand le complément direct est une <b>personne</b>, il est précédé de <i>a</i>.'),
+  M('Veo ___ tu coche.', ['(rien)', 'a', 'de', 'en'], '(rien)', 'Avec une chose, pas de préposition.'),
+  M('Conozco ___ tu hermana.', ['a', '(rien)', 'de', 'con'], 'a'),
+  M('Compro ___ un libro.', ['(rien)', 'a', 'de', 'por'], '(rien)')
+];
+var demPron = [
+  T('Me gusta este jersey : me ___ llevo.', ['lo']), T('Me gusta esta camisa : me ___ llevo.', ['la']), T('Me gustan estos pantalones : me ___ llevo.', ['los']),
+  T('Me gustan estas gafas de sol : me ___ llevo.', ['las']), T('¿Sabes dónde están mis gafas ? No ___ veo.', ['las']),
+  T('¿Quién es aquel chico ? No ___ conozco.', ['lo', 'le']), T('¿Y aquella morena ? Tampoco ___ conozco.', ['la']),
+  T('¿Tus amigos Pepa y Jaime ? Hace tiempo que no ___ veo.', ['los']), T('¿Te quedan bien los vaqueros ? Sí, me ___ llevo.', ['los']),
+  T('¿Conoces a mis padres ? Sí, ___ vi en tu boda.', ['los']),
+  T('Yo no traigo el diccionario. ¿Tú ___ traes ?', ['lo']), T('Yo no veo esas películas. ¿Tú ___ ves ?', ['las']),
+  T('Yo no compro esos libros. ¿Tú ___ compras ?', ['los']), T('Yo no conozco a la tía de David. ¿Tú ___ conoces ?', ['la']),
+  T('Yo no leo el periódico. ¿Tú ___ lees ?', ['lo']),
+  T('¿Por qué no ___ escuchas ? (a mí)', ['me']), T('Isabel, ___ espero a la puerta del cine. (a ti)', ['te']),
+  T('¿___ invitas a tu cumpleaños ? (a nosotros)', ['Nos']), T('¿Venís a la cafetería ? Yo ___ invito. (a vosotros)', ['os']),
+  T('Allí está María, ¿___ ves ?', ['la']), T('¿Dónde están mis zapatos ? No ___ veo.', ['los']),
+  T('¿Amas a tu mujer ? Sí, ___ amo.', ['la']), T('¿Cómo están tus hermanas ? Muy bien, ___ vi ayer.', ['las'])
+];
+
+/* ---- 9. Comparativo (5 thèmes) ---- */
+function TR(fr, es) { return T('Traduis : « <b>' + fr + '</b> »', [].concat(es)); }
+
+/* 9a. Superioridad e inferioridad */
+var supMcq = [
+  M('Marta mide 1,70 m y Pablo 1,60 m. Marta es ___ alta que Pablo.', ['más', 'menos', 'tan', 'tanto'], 'más'),
+  M('Marta mide 1,70 m y Pablo 1,60 m. Pablo es ___ alto que Marta.', ['menos', 'más', 'tan', 'tanto'], 'menos'),
+  M('Mi hermano es ___ simpático que mi primo. (plus)', ['más', 'menos', 'tan', 'mejor'], 'más'),
+  M('Esta casa es ___ cara que aquella. (moins)', ['menos', 'más', 'tan', 'peor'], 'menos'),
+  M('Tengo ___ libros que tú. (plus)', ['más', 'menos', 'tan', 'tanto'], 'más'),
+  M('Tiene ___ amigos que yo. (moins)', ['menos', 'más', 'tan', 'tantos'], 'menos'),
+  M('Corres ___ rápido que yo. (plus)', ['más', 'menos', 'tan', 'mejor'], 'más'),
+  M('Las familias tienen ___ de dos hijos. (moins de)', ['menos', 'más que', 'tan', 'tanto'], 'menos', 'Devant un <b>nombre</b>, on emploie <i>de</i> (más de, menos de) et non <i>que</i>.'),
+  M('Pesa ___ de cien kilos. (plus de)', ['más', 'menos', 'tan', 'mejor'], 'más'),
+  M('Après <i>más</i> ou <i>menos</i>, le deuxième terme de la comparaison est introduit par…', ['que', 'como', 'tan', 'de la'], 'que'),
+  M('Mi nota es ___ que la tuya. (meilleure)', ['mejor', 'más bueno', 'más mejor', 'mayor'], 'mejor', '<i>Mejor</i> = comparatif de <i>bueno / bien</i> (on ne dit pas « más bueno »).'),
+  M('Este restaurante es ___ que aquel. (pire)', ['peor', 'más malo', 'más peor', 'menor'], 'peor', '<i>Peor</i> = comparatif de <i>malo / mal</i>.'),
+  M('Mi hermano toca la guitarra ___ que yo. (mieux)', ['mejor', 'más bien', 'bueno', 'peor'], 'mejor'),
+  M('Quelle phrase est correcte ?', ['Mi hermano es más alto que mi padre.', 'Mi hermano es más alto como mi padre.', 'Mi hermano es más alto de mi padre.', 'Mi hermano es tan alto que mi padre.'], 'Mi hermano es más alto que mi padre.'),
+  M('Quelle phrase est correcte ?', ['Es menos fuerte que su hermano.', 'Es menos fuerte como su hermano.', 'Es menos fuerte de su hermano.', 'Es menos tan fuerte que su hermano.'], 'Es menos fuerte que su hermano.'),
+  M('Quelle phrase est correcte ?', ['Habla más que yo.', 'Habla más como yo.', 'Habla tan que yo.', 'Habla más de yo.'], 'Habla más que yo.')
+];
+var supTyped = [
+  T('Elena es ___ tímida que Sara. (<i>plus</i>)', ['más']), T('Pablo es ___ fuerte que su padre. (<i>moins</i>)', ['menos']),
+  T('Mi casa es ___ grande que la tuya. (<i>moins</i>)', ['menos']), T('Este libro es ___ interesante que el otro. (<i>plus</i>)', ['más']),
+  T('Mi padre cocina ___ que mi madre. (<i>mieux</i>)', ['mejor']), T('Esta película es ___ que la otra. (<i>pire</i>)', ['peor']),
+  TR('Elle est plus timide que moi.', ['Ella es más tímida que yo', 'Es más tímida que yo']),
+  TR('Il est moins fort que son frère.', ['Es menos fuerte que su hermano', 'Él es menos fuerte que su hermano']),
+  TR('Tu parles plus que moi.', ['Hablas más que yo', 'Tú hablas más que yo']),
+  TR('J’ai moins d’amis que toi.', ['Tengo menos amigos que tú', 'Yo tengo menos amigos que tú']),
+  TR('Mon frère joue mieux que moi.', ['Mi hermano juega mejor que yo']),
+  TR('Ce livre est pire que l’autre.', ['Este libro es peor que el otro']),
+  TR('Il mange moins que moi.', ['Come menos que yo', 'Él come menos que yo']),
+  TR('Ma sœur est plus grande que moi.', ['Mi hermana es más alta que yo']),
+  TR('Ce sac est moins cher que celui-là.', ['Este bolso es menos caro que ese', 'Este bolso es menos caro que aquel'])
+];
+var supTiles = [
+  W('Remets en ordre : <i>Mon frère est plus grand que mon père</i>', ['Mi', 'hermano', 'es', 'más', 'alto', 'que', 'mi', 'padre'], 'Mi hermano es más alto que mi padre'),
+  W('Remets en ordre : <i>Ma maison est moins grande que ta maison</i>', ['Mi', 'casa', 'es', 'menos', 'grande', 'que', 'tu', 'casa'], 'Mi casa es menos grande que tu casa'),
+  W('Remets en ordre : <i>Marta est moins grande que Pablo</i>', ['Marta', 'es', 'menos', 'alta', 'que', 'Pablo'], 'Marta es menos alta que Pablo'),
+  W('Remets en ordre : <i>J’ai plus de livres que toi</i>', ['Tengo', 'más', 'libros', 'que', 'tú'], 'Tengo más libros que tú'),
+  W('Remets en ordre : <i>Il parle mieux que moi</i>', ['Habla', 'mejor', 'que', 'yo'], 'Habla mejor que yo'),
+  W('Remets en ordre : <i>Ce restaurant est pire que celui-là</i>', ['Este', 'restaurante', 'es', 'peor', 'que', 'aquel'], 'Este restaurante es peor que aquel')
+];
+
+/* 9b. Igualdad (uniquement tan / tanto) */
+var igMcq = [
+  M('Ana y Luis tienen 20 años. Ana es ___ joven como Luis.', ['tan', 'tanto', 'más', 'tantos'], 'tan'),
+  M('Mi coche es ___ rápido como el tuyo.', ['tan', 'tanto', 'más', 'menos'], 'tan'),
+  M('Soy ___ inteligente como tú.', ['tan', 'tanto', 'tanta', 'más'], 'tan'),
+  M('Corre ___ rápido como yo.', ['tan', 'tanto', 'más', 'tantos'], 'tan', '<i>Tan</i> devant un adjectif <b>ou un adverbe</b>.'),
+  M('Duermo ___ como tú.', ['tanto', 'tan', 'más', 'tantos'], 'tanto', 'Verbe + <i>tanto como</i> (invariable).'),
+  M('Hablas ___ como mi tía.', ['tanto', 'tan', 'tantos', 'más'], 'tanto'),
+  M('Mi padre trabaja ___ como mi madre. (autant)', ['tanto', 'tan', 'más', 'menos'], 'tanto'),
+  M('Tengo ___ amigos como tú.', ['tantos', 'tanto', 'tan', 'tantas'], 'tantos'),
+  M('Hay ___ chicas como chicos.', ['tantas', 'tantos', 'tanto', 'tan'], 'tantas'),
+  M('Tiene ___ dinero como yo.', ['tanto', 'tanta', 'tantos', 'tan'], 'tanto'),
+  M('Compra ___ ropa como su hermana.', ['tanta', 'tanto', 'tantas', 'tan'], 'tanta'),
+  M('Devant un <b>adjectif</b> ou un <b>adverbe</b>, l’égalité se forme avec…', ['tan … como', 'tanto … como', 'más … que', 'tan … que'], 'tan … como'),
+  M('Devant un <b>nom</b>, l’égalité se forme avec…', ['tanto/a/os/as … como', 'tan … como', 'más … que', 'tanto … que'], 'tanto/a/os/as … como'),
+  M('Après un <b>verbe</b>, l’égalité se forme avec…', ['tanto como', 'tan como', 'tantos como', 'más que'], 'tanto como'),
+  M('Dans une comparaison d’égalité, le deuxième terme est introduit par…', ['como', 'que', 'de', 'tan'], 'como'),
+  M('Quelle phrase est correcte ?', ['Soy tan alto como tú.', 'Soy tan alto que tú.', 'Soy tanto alto como tú.', 'Soy más alto como tú.'], 'Soy tan alto como tú.')
+];
+var igTyped = [
+  T('Mi hermano es ___ alto como mi padre.', ['tan']), T('Yo soy ___ simpática como tú.', ['tan']), T('Eres ___ trabajador como yo.', ['tan']),
+  T('Habla ___ rápido como un francés.', ['tan']), T('Estudio ___ como tú.', ['tanto']), T('Ella come ___ como su hermano.', ['tanto']),
+  TR('Je suis aussi grand que toi.', ['Soy tan alto como tú', 'Yo soy tan alto como tú']),
+  TR('Elle a autant d’amis que moi.', ['Tiene tantos amigos como yo', 'Ella tiene tantos amigos como yo', 'Tiene tantas amigas como yo']),
+  TR('Il mange autant que moi.', ['Come tanto como yo', 'Él come tanto como yo']),
+  TR('Il est aussi timide que sa sœur.', ['Es tan tímido como su hermana', 'Él es tan tímido como su hermana']),
+  TR('J’ai autant de livres que toi.', ['Tengo tantos libros como tú', 'Yo tengo tantos libros como tú']),
+  TR('Nous avons autant d’argent qu’eux.', ['Tenemos tanto dinero como ellos', 'Nosotros tenemos tanto dinero como ellos']),
+  TR('Elle a autant de patience que sa mère.', ['Tiene tanta paciencia como su madre', 'Ella tiene tanta paciencia como su madre'])
+];
+var igTiles = [
+  W('Remets en ordre : <i>Je suis aussi grand que ma mère</i>', ['Soy', 'tan', 'alto', 'como', 'mi', 'madre'], 'Soy tan alto como mi madre'),
+  W('Remets en ordre : <i>Mon cousin est aussi timide que moi</i>', ['Mi', 'primo', 'es', 'tan', 'tímido', 'como', 'yo'], 'Mi primo es tan tímido como yo'),
+  W('Remets en ordre : <i>Diego parle autant de langues que moi</i>', ['Diego', 'habla', 'tantos', 'idiomas', 'como', 'yo'], 'Diego habla tantos idiomas como yo'),
+  W('Remets en ordre : <i>J’ai autant d’argent que toi</i>', ['Tengo', 'tanto', 'dinero', 'como', 'tú'], 'Tengo tanto dinero como tú'),
+  W('Remets en ordre : <i>Je dors autant que toi</i>', ['Duermo', 'tanto', 'como', 'tú'], 'Duermo tanto como tú'),
+  W('Remets en ordre : <i>Elle a autant d’amies que moi</i>', ['Ella', 'tiene', 'tantas', 'amigas', 'como', 'yo'], 'Ella tiene tantas amigas como yo')
+];
+
+/* 9c. Superlativo relativo */
+var relMcq = [
+  M('Clara es la ___ rápida de la clase. (la plus)', ['más', 'menos', 'tan', 'mejor'], 'más'),
+  M('Carolina es la ___ lenta de la clase. (la moins)', ['menos', 'más', 'tan', 'peor'], 'menos'),
+  M('Mi hermano es el ___ alto de la familia.', ['más', 'menos', 'tan', 'tanto'], 'más'),
+  M('Esta es la ___ cara de la tienda.', ['más', 'menos', 'tan', 'tanto'], 'más'),
+  M('Estos son los ___ baratos. (les moins chers)', ['menos', 'más', 'tan', 'mejor'], 'menos'),
+  M('Ana es la ___ de la clase. (la meilleure)', ['mejor', 'más buena', 'más mejor', 'buenísima'], 'mejor'),
+  M('Este es ___ peor restaurante de la ciudad.', ['el', 'la', 'los', 'las'], 'el'),
+  M('Son ___ mejores amigos del mundo.', ['los', 'el', 'las', 'la'], 'los'),
+  M('Ellas son ___ más altas de la clase.', ['las', 'los', 'la', 'el'], 'las'),
+  M('Quelle phrase est correcte ?', ['Marta es la más simpática.', 'Marta es el más simpática.', 'Marta es la más simpático.', 'Marta es las más simpática.'], 'Marta es la más simpática.', 'L’article et l’adjectif s’accordent avec le nom.'),
+  M('Quelle phrase est correcte ?', ['Es el chico más inteligente de la clase.', 'Es el chico más inteligente que la clase.', 'Es el chico más inteligente como la clase.', 'Es el chico tan inteligente de la clase.'], 'Es el chico más inteligente de la clase.', 'Après un superlatif relatif, on emploie <i>de</i> (de la clase, de la familia).'),
+  M('Quelle phrase est correcte ?', ['Son los alumnos más inteligentes.', 'Son los alumnos más inteligente.', 'Son los alumnos más inteligentes que.', 'Son el alumnos más inteligentes.'], 'Son los alumnos más inteligentes.'),
+  M('Le superlatif relatif se forme avec…', ['el / la / los / las + más / menos + adjectif', 'muy + adjectif', 'tan + adjectif + como', 'adjectif + ísimo'], 'el / la / los / las + más / menos + adjectif'),
+  M('Le superlatif de <i>bueno</i> est…', ['el mejor', 'el más bueno', 'el buenísimo', 'el mayor'], 'el mejor'),
+  M('Le superlatif de <i>malo</i> est…', ['el peor', 'el más malo', 'el malísimo', 'el menor'], 'el peor')
+];
+var relTyped = [
+  T('Mi hermano es el ___ alto de mi familia. (<i>plus</i>)', ['más']), T('Ana es la ___ simpática del grupo. (<i>plus</i>)', ['más']),
+  T('Este es el libro ___ caro de la tienda. (<i>moins</i>)', ['menos']), T('Marta es la ___ de la clase. (<i>meilleure</i>)', ['mejor']),
+  T('Es el ___ restaurante de la ciudad. (<i>pire</i>)', ['peor']),
+  TR('Elle est la plus rapide de la classe.', ['Es la más rápida de la clase', 'Ella es la más rápida de la clase']),
+  TR('Il est le moins timide de la famille.', ['Es el menos tímido de la familia', 'Él es el menos tímido de la familia']),
+  TR('Ce sont les meilleurs amis.', ['Son los mejores amigos', 'Ellos son los mejores amigos']),
+  TR('C’est le pire restaurant.', ['Es el peor restaurante', 'Este es el peor restaurante']),
+  TR('Ce sont les élèves les plus intelligents de la classe.', ['Son los alumnos más inteligentes de la clase', 'Son los estudiantes más inteligentes de la clase']),
+  TR('Elles sont les plus grandes de la classe.', ['Son las más altas de la clase', 'Ellas son las más altas de la clase']),
+  TR('C’est la maison la plus chère de la ville.', ['Es la casa más cara de la ciudad', 'Esta es la casa más cara de la ciudad'])
+];
+var relTiles = [
+  W('Remets en ordre : <i>Clara est la plus rapide</i>', ['Clara', 'es', 'la', 'más', 'rápida'], 'Clara es la más rápida'),
+  W('Remets en ordre : <i>Clara est la coureuse la plus rapide</i>', ['Clara', 'es', 'la', 'corredora', 'más', 'rápida'], 'Clara es la corredora más rápida'),
+  W('Remets en ordre : <i>Carolina est la moins rapide</i>', ['Carolina', 'es', 'la', 'menos', 'rápida'], 'Carolina es la menos rápida'),
+  W('Remets en ordre : <i>Il est le meilleur de la classe</i>', ['Es', 'el', 'mejor', 'de', 'la', 'clase'], 'Es el mejor de la clase'),
+  W('Remets en ordre : <i>Ce sont les plus grands de la famille</i>', ['Son', 'los', 'más', 'altos', 'de', 'la', 'familia'], 'Son los más altos de la familia'),
+  W('Remets en ordre : <i>C’est la maison la plus chère</i>', ['Es', 'la', 'casa', 'más', 'cara'], 'Es la casa más cara')
+];
+
+/* 9d. Superlativo absoluto (-ísimo) */
+var ABS = [
+  ['alto', 'altísimo'], ['alta', 'altísima'], ['caro', 'carísimo'], ['barata', 'baratísima'], ['delgado', 'delgadísimo'], ['simpático', 'simpatiquísimo'],
+  ['rica', 'riquísima'], ['largo', 'larguísimo'], ['fuerte', 'fortísimo'], ['amable', 'amabilísimo'], ['fácil', 'facilísimo'], ['difícil', 'dificilísimo'],
+  ['feliz', 'felicísimo'], ['bueno', 'buenísimo'], ['grande', 'grandísimo'], ['interesante', 'interesantísimo'], ['importante', 'importantísimo'],
+  ['tímido', 'timidísimo'], ['cansada', 'cansadísima'], ['contento', 'contentísimo'], ['guapa', 'guapísima'], ['lento', 'lentísimo'], ['rápida', 'rapidísima']
+];
+var absForma = ABS.map(function (a) {
+  var ex = '';
+  if (a[0] === 'simpático' || a[0] === 'rica') ex = 'c devant -ísimo devient <b>qu</b> pour garder le son [k] : <i>' + a[1] + '</i>.';
+  if (a[0] === 'largo') ex = 'g devant -ísimo devient <b>gu</b> pour garder le son [g] : <i>larguísimo</i>.';
+  if (a[0] === 'feliz') ex = 'z devient c : <i>felicísimo</i>.';
+  if (a[0] === 'fuerte') ex = 'Exception : <i>fuerte → fortísimo</i>.';
+  if (a[0] === 'amable') ex = 'Exception : <i>amable → amabilísimo</i>.';
+  return T('Superlatif absolu de <b>' + a[0] + '</b> (-ísimo) :', [a[1]], ex ? { ex: ex } : {});
+});
+var absFrase = [
+  T('Clara es ___. (<i>rápida</i> → superlatif absolu)', ['rapidísima']), T('Fue un examen ___. (<i>fácil</i> → superlatif absolu)', ['facilísimo']),
+  T('La paella estaba ___. (<i>rica</i> → superlatif absolu)', ['riquísima']), T('Mis primos son ___. (<i>simpático</i> → superlatif absolu)', ['simpatiquísimos']),
+  T('Esa película es ___. (<i>interesante</i> → superlatif absolu)', ['interesantísima']), T('Mis hermanas son ___. (<i>guapa</i> → superlatif absolu)', ['guapísimas']),
+  T('Es muy alto ⇒ Es ___.', ['altísimo']), T('Es muy caro ⇒ Es ___.', ['carísimo']), T('Son muy buenas ⇒ Son ___.', ['buenísimas']),
+  T('Es muy larga ⇒ Es ___.', ['larguísima']), T('Es muy fuerte ⇒ Es ___.', ['fortísimo']), T('Estoy muy contento ⇒ Estoy ___.', ['contentísimo']),
+  T('Ella está muy cansada ⇒ Ella está ___.', ['cansadísima']), T('Es una casa muy grande ⇒ Es una casa ___.', ['grandísima'])
+];
+var absMcq = [
+  M('Le superlatif absolu exprime…', ['une qualité à un très haut degré, sans comparer', 'une comparaison avec un autre', 'une égalité', 'une infériorité'], 'une qualité à un très haut degré, sans comparer'),
+  M('On forme le superlatif absolu en ajoutant… au radical de l’adjectif.', ['-ísimo / -ísima / -ísimos / -ísimas', '-ero / -era', '-mente', '-ito / -ita'], '-ísimo / -ísima / -ísimos / -ísimas'),
+  M('Que devient la voyelle finale de l’adjectif devant <i>-ísimo</i> ?', ['elle disparaît (alto → altísimo)', 'elle se double', 'elle devient « i »', 'elle reste (altoísimo)'], 'elle disparaît (alto → altísimo)'),
+  M('Quelle est la forme correcte pour <i>rico</i> ?', ['riquísimo', 'ricísimo', 'rícisimo', 'riquísmo'], 'riquísimo'),
+  M('Quelle est la forme correcte pour <i>largo</i> ?', ['larguísimo', 'largísimo', 'largosísimo', 'larguísmo'], 'larguísimo'),
+  M('Quelle est la forme correcte pour <i>fácil</i> ?', ['facilísimo', 'fácilísimo', 'facilísmo', 'fácilisimo'], 'facilísimo'),
+  M('Quelle est la forme correcte pour <i>fuerte</i> ?', ['fortísimo', 'fuertísimo', 'fuerteísimo', 'fortesimo'], 'fortísimo'),
+  M('Quelle est la forme correcte pour <i>amable</i> ?', ['amabilísimo', 'amablísimo', 'amableísimo', 'amabilisimo'], 'amabilísimo'),
+  M('« Es muy caro » = …', ['Es carísimo.', 'Es el más caro.', 'Es más caro.', 'Es tan caro.'], 'Es carísimo.'),
+  M('Mis hermanas son ___. (guapas, superlatif absolu)', ['guapísimas', 'guapísimos', 'guapísima', 'guapas ísimas'], 'guapísimas', 'Le superlatif absolu s’accorde en genre et en nombre.'),
+  M('Lequel est un superlatif <b>absolu</b> ?', ['Es rapidísima.', 'Es la más rápida.', 'Es más rápida que yo.', 'Es tan rápida como yo.'], 'Es rapidísima.'),
+  M('Quelle forme est correcte pour <i>feliz</i> ?', ['felicísimo', 'felizísimo', 'felisísimo', 'felizsimo'], 'felicísimo')
+];
+
+/* 9e. Mélange : tous les degrés */
+var TIPO = ['comparatif de supériorité', 'comparatif d’infériorité', 'comparatif d’égalité', 'superlatif relatif', 'superlatif absolu'];
+var mezTipo = [
+  ['Mi hermano es más alto que mi padre.', 0], ['Eres más simpático que él.', 0], ['Mi casa es menos grande que la tuya.', 1], ['Tiene menos amigos que yo.', 1],
+  ['Soy tan alto como mi madre.', 2], ['Duermo tanto como tú.', 2], ['Clara es la más rápida.', 3], ['Es el peor restaurante de la ciudad.', 3],
+  ['Es rapidísima.', 4], ['La paella estaba riquísima.', 4]
+].map(function (m) { return P('De quel type de phrase s’agit-il ? « <b>' + m[0] + '</b> »', TIPO[m[1]], TIPO, '', 5); });
+var mezMcq = supMcq.concat(igMcq, relMcq, absMcq);
+var mezTyped = supTyped.concat(igTyped, relTyped, absFrase);
+var mezTiles = supTiles.concat(igTiles, relTiles);
+
+/* ---- 10. Lectura ---- */
+var TXT_BODA = '<b>Los domingos en casa de mis abuelos</b> (Lucas)<br>Me llamo Lucas y tengo quince años. Todos los domingos comemos en casa de mis abuelos, Pepe y Rosa. Mi abuelo es alto y delgado, tiene el pelo blanco y lleva gafas. Mi abuela es más baja que él y muy cariñosa. Mi madre, Elena, es la hermana de mi tío Andrés. Mi tío está divorciado y tiene dos hijos: mis primos Hugo e Inés. Hugo es muy hablador, pero Inés es más tímida que su hermano. Mi hermana Clara tiene veinte años y estudia en la universidad; es la más alta de la familia y tiene el pelo largo y rizado. Mi padre, Tomás, trabaja mucho y siempre llega tarde, pero trae el postre. Nuestro perro, Toby, también viene y come tanto como mi abuelo.';
+function R(q, opts, a) { var o = M(q, opts, a); o.ctx = TXT_BODA; return o; }
+var lectBoda = [
+  R('¿Cuándo comen en casa de los abuelos?', ['Los domingos', 'Los sábados', 'Los lunes', 'En Navidad'], 'Los domingos'),
+  R('¿Cómo se llaman los abuelos de Lucas?', ['Pepe y Rosa', 'Hugo e Inés', 'Elena y Tomás', 'Andrés y Clara'], 'Pepe y Rosa'),
+  R('¿Cómo es el abuelo?', ['Alto y delgado, con el pelo blanco', 'Bajo y gordo, sin pelo', 'Alto y rubio', 'Delgado y moreno'], 'Alto y delgado, con el pelo blanco'),
+  R('¿Quién lleva gafas?', ['El abuelo', 'La abuela', 'Clara', 'Hugo'], 'El abuelo'),
+  R('¿Quién es más baja que el abuelo?', ['La abuela', 'Clara', 'Inés', 'Elena'], 'La abuela'),
+  R('¿Quién es Andrés?', ['El tío de Lucas', 'El abuelo de Lucas', 'El padre de Lucas', 'El primo de Lucas'], 'El tío de Lucas'),
+  R('¿Cuál es el estado civil del tío Andrés?', ['Está divorciado', 'Está casado', 'Está soltero', 'Está viudo'], 'Está divorciado'),
+  R('¿Quiénes son Hugo e Inés?', ['Los primos de Lucas', 'Los hermanos de Lucas', 'Los sobrinos de Lucas', 'Los abuelos de Lucas'], 'Los primos de Lucas'),
+  R('¿Quién es más tímida que su hermano?', ['Inés', 'Clara', 'Elena', 'Rosa'], 'Inés'),
+  R('¿Quién es la más alta de la familia?', ['Clara', 'Inés', 'La abuela', 'Elena'], 'Clara'),
+  R('¿Dónde estudia Clara?', ['En la universidad', 'En el instituto', 'En casa', 'En un restaurante'], 'En la universidad'),
+  R('¿Cómo tiene el pelo Clara?', ['Largo y rizado', 'Corto y liso', 'Largo y liso', 'Corto y rizado'], 'Largo y rizado'),
+  R('¿Qué trae el padre de Lucas?', ['El postre', 'El pan', 'El vino', 'Un regalo'], 'El postre'),
+  R('¿Quién come tanto como el abuelo?', ['El perro, Toby', 'Hugo', 'La abuela', 'Tomás'], 'El perro, Toby')
+];
+
+/* ---- Définition du jeu ---- */
+window.GAME = {
+  id: 'familia', tag: 'FAMILIA', title: 'PASAPORTE', sub: 'Unidad 2 · La familia, el físico y el presente', classe: '5LM3',
+  nQ: 10, passPct: 75, finalN: 28, profPass: '5LM3prof',
+  modules: [
+    { id: 'familia', emoji: '👨‍👩‍👧', title: 'La familia', desc: 'Abuelos, tíos, cuñados… y el estado civil', groups: [{ n: 4, pool: famVoc }, { n: 2, pool: famPl }, { n: 3, pool: famRel }, { n: 1, pool: famEstado }] },
+    { id: 'posesivos', emoji: '🏷️', title: 'Los posesivos', desc: 'Mi, tu, su, nuestro, vuestro… y mío, tuyo', groups: [{ n: 7, pool: posTyped }, { n: 3, pool: posMcq }] },
+    { id: 'irreg1', emoji: '⚙️', title: 'Presente: cambios vocálicos', desc: 'e→ie, o→ue, e→i', groups: [{ n: 6, pool: ir1Conj }, { n: 2, pool: ir1Cloze }, { n: 2, pool: ir1Mcq }] },
+    { id: 'irreg2', emoji: '🔑', title: 'Presente: otros irregulares', desc: 'hago, salgo, conozco, voy, soy, estoy…', groups: [{ n: 4, pool: ir2Conj }, { n: 3, pool: ir2Cloze }, { n: 2, pool: ir2Corr }, { n: 1, pool: ir2Mcq }] },
+    { id: 'fisico', emoji: '🧑', title: 'Descripción física', desc: 'La cara, el pelo, los ojos, ser / tener / llevar', groups: [{ n: 3, pool: fisVoc }, { n: 3, pool: fisAdj }, { n: 2, pool: fisVerbos }, { n: 2, pool: fisTiles }] },
+    { id: 'caracter', emoji: '🎭', title: 'El carácter', desc: 'Tímido, generoso, tacaño… y los contrarios', groups: [{ n: 4, pool: carDef }, { n: 2, pool: carAnt }, { n: 2, pool: carAcuerdo }, { n: 2, pool: carTrad }] },
+    { id: 'ropa', emoji: '👕', title: 'La ropa y los colores', desc: 'Prendas, colores, expresiones y tienda', groups: [{ n: 4, pool: ropaVoc.concat(ropaCol) }, { n: 3, pool: ropaAcu }, { n: 2, pool: ropaExpr }, { n: 1, pool: ropaTienda }] },
+    { id: 'demos', emoji: '👉', title: 'Este, ese, aquel y lo / la', desc: 'Demostrativos y pronombres de objeto directo', groups: [{ n: 3, pool: demMcq }, { n: 7, pool: demPron }] },
+    { id: 'comp1', emoji: '⬆️', title: 'Comparar: superioridad e inferioridad', desc: 'más… que · menos… que · mejor · peor', groups: [{ n: 4, pool: supMcq }, { n: 4, pool: supTyped }, { n: 2, pool: supTiles }] },
+    { id: 'comp2', emoji: '🟰', title: 'Comparar: igualdad', desc: 'tan… como · tanto/a/os/as… como · tanto como', groups: [{ n: 4, pool: igMcq }, { n: 4, pool: igTyped }, { n: 2, pool: igTiles }] },
+    { id: 'comp3', emoji: '🥇', title: 'Superlativo relativo', desc: 'el / la / los / las más… de · el mejor · el peor', groups: [{ n: 4, pool: relMcq }, { n: 4, pool: relTyped }, { n: 2, pool: relTiles }] },
+    { id: 'comp4', emoji: '✨', title: 'Superlativo absoluto', desc: 'rapidísima, facilísimo, riquísimo…', groups: [{ n: 3, pool: absMcq }, { n: 4, pool: absForma }, { n: 3, pool: absFrase }] },
+    { id: 'comp5', emoji: '🔀', title: 'Comparar: mezcla', desc: 'Todos los grados juntos', groups: [{ n: 3, pool: mezTipo }, { n: 3, pool: mezMcq }, { n: 3, pool: mezTyped }, { n: 1, pool: mezTiles }] },    { id: 'lectura', emoji: '📖', title: 'Lectura: los domingos', desc: 'Compréhension du texte de Lucas', noShuffle: true, groups: [{ n: 10, pool: lectBoda }] }
+  ]
+};
+
+/* ===== MOTEUR PASAPORTE (commun aux jeux 5LM3) ===== */
+(function () {
+  'use strict';
+  var G = window.GAME;
+  var app = document.getElementById('app');
+  var KEY = 'pasaporte5lm3_' + G.id;
+  var PASS = G.profPass || '5LM3prof';
+  var SALT = 'arlon5lm3';
+  var S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false };
+  var Q = null;          // session de quiz en cours
+  var ACCENTS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'];
+
+  /* ---------- stockage protégé ---------- */
+  function load() {
+    try {
+      var r = window.localStorage.getItem(KEY);
+      if (r) {
+        var o = JSON.parse(r);
+        if (o && typeof o === 'object') {
+          S.prenom = o.prenom || '';
+          S.classe = o.classe || S.classe;
+          S.mods = o.mods || {};
+          S.started = !!(o.started || o.prenom);
+        }
+      }
+    } catch (e) { /* stockage bloqué : on continue sans sauvegarde */ }
+  }
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ prenom: S.prenom, classe: S.classe, mods: S.mods, started: S.started }));
+    } catch (e) { }
+  }
+
+  /* ---------- utilitaires ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function sample(a, n) { return shuffle(a).slice(0, Math.min(n, a.length)); }
+  function clone(o) { var c = {}; for (var k in o) { c[k] = o[k]; } return c; }
+  function modById(id) { for (var i = 0; i < G.modules.length; i++) { if (G.modules[i].id === id) return G.modules[i]; } return null; }
+  function pct(n) { return Math.round(n * 100); }
+  function modN(m) { var t = 0; (m.groups || []).forEach(function (g) { t += g.n; }); return t; }
+
+  /* ---------- normalisation : accents et majuscules tolérés, ñ jamais ---------- */
+  function cleanBase(s) {
+    s = String(s).normalize('NFC').toLowerCase();
+    s = s.replace(/[¿?¡!.,;:"“”«»()\/]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function norm(s) {
+    s = cleanBase(s).replace(/ñ/g, '\u0001').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\u0001/g, 'ñ');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  var PRON = ['yo', 'tu', 'el', 'ella', 'usted', 'nosotros', 'nosotras', 'vosotros', 'vosotras', 'ellos', 'ellas', 'ustedes'];
+  var ART = ['el', 'la', 'los', 'las', 'un', 'una'];
+  function stripLead(s, list) {
+    var t = s.split(' ');
+    while (t.length > 1 && list.indexOf(norm(t[0])) !== -1) { t.shift(); }
+    return t.join(' ');
+  }
+
+  /* ---------- correction ---------- */
+  function checkTyped(q, raw) {
+    var b = cleanBase(raw);
+    if (q.conj) b = stripLead(b, PRON);
+    if (q.optart) b = stripLead(b, ART);
+    var n = norm(b);
+    if (!n) return { ok: false };
+    if (q.strict) {
+      var accentOnly = false;
+      for (var k = 0; k < q.a.length; k++) {
+        var sb = cleanBase(q.a[k]);
+        if (sb === b) return { ok: true, note: '' };
+        if (norm(sb) === n) accentOnly = true;
+      }
+      return accentOnly ? { ok: false, accent: true } : { ok: false };
+    }
+    for (var i = 0; i < q.a.length; i++) {
+      var ab = cleanBase(q.a[i]);
+      if (norm(ab) === n) {
+        var note = '';
+        if (ab !== b && !(q.conj && ab === cleanBase(raw))) { note = q.a[i]; }
+        return { ok: true, note: note };
+      }
+    }
+    return { ok: false };
+  }
+  function checkTiles(q, words) {
+    var n = norm(words.join(' '));
+    var all = [q.a].concat(q.alt || []);
+    for (var i = 0; i < all.length; i++) { if (norm(all[i]) === n) return true; }
+    return false;
+  }
+
+  /* ---------- construction des questions ---------- */
+  function poolsOf(m) {
+    var out = [];
+    (m.groups || []).forEach(function (g) { out = out.concat(g.pool); });
+    return out;
+  }
+  function buildModule(m) {
+    var qs = [];
+    m.groups.forEach(function (g) {
+      qs = qs.concat(sample(g.pool, g.n).map(function (q) { var c = clone(q); c.mod = m.id; return c; }));
+    });
+    return m.noShuffle ? qs : shuffle(qs);
+  }
+  function buildFinal() {
+    var per = Math.ceil(G.finalN / G.modules.length), qs = [];
+    G.modules.forEach(function (m) {
+      qs = qs.concat(sample(poolsOf(m), per).map(function (q) { var c = clone(q); c.mod = m.id; return c; }));
+    });
+    return shuffle(qs).slice(0, G.finalN);
+  }
+
+  /* ---------- code résultat ---------- */
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+    h = Math.abs(h ^ 0x5bd1e995);
+    return ('0000' + h.toString(36).toUpperCase()).slice(-4);
+  }
+  function asciiName(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase() || 'ANON';
+  }
+  function stampedCount() {
+    var c = 0;
+    G.modules.forEach(function (m) { if (S.mods[m.id] && S.mods[m.id].stamped) c++; });
+    return c;
+  }
+  function allStamped() { return stampedCount() === G.modules.length; }
+  function makeCode() {
+    var bits = '', sum = 0, cnt = 0, i;
+    for (i = 0; i < G.modules.length; i++) {
+      var r = S.mods[G.modules[i].id];
+      if (r && r.stamped) { bits += '1'; sum += r.best; cnt++; } else { bits += '0'; }
+    }
+    var f = S.mods.final;
+    if (f && f.stamped) { bits += '1'; sum += f.best; cnt++; } else { bits += '0'; }
+    var hex = parseInt(bits, 2).toString(16).toUpperCase();
+    var avg = cnt ? Math.round(sum / cnt) : 0;
+    var d = new Date();
+    var ddmm = ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2);
+    var parts = [asciiName(S.prenom), asciiName(S.classe), G.tag, hex, String(avg), ddmm];
+    return parts.join('-') + '-' + hash(parts.join('|') + SALT);
+  }
+  function decodeCode(code) {
+    var p = String(code).trim().toUpperCase().split('-');
+    if (p.length !== 7) return null;
+    var chk = p[6], parts = p.slice(0, 6);
+    var valid = hash(parts.join('|') + SALT) === chk;
+    var n = G.modules.length + 1;
+    var bits = ('00000000000000' + parseInt(parts[3], 16).toString(2)).slice(-n);
+    return { prenom: parts[0], classe: parts[1], tag: parts[2], bits: bits, avg: parts[4], date: parts[5], valid: valid };
+  }
+
+  /* ---------- écrans ---------- */
+  function setScreen(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+
+  function cover(sub) {
+    return '<div class="cover"><div class="crest">★</div><div class="ctitle">' + esc(G.title) + '</div>' +
+      '<div class="csub">' + esc(G.sub) + '</div>' + (sub ? '<div class="cwho">' + sub + '</div>' : '') + '</div>';
+  }
+
+  function screenWelcome() {
+    setScreen(cover('') +
+      '<div class="panel"><h2>¡Bienvenido/a!</h2>' +
+      '<p>Ce pasaporte te permet de réviser l’unité. Chaque thème réussi à <b>' + G.passPct + ' %</b> te donne un tampon. ' +
+      'Tu peux recommencer autant de fois que tu veux, il n’y a aucune pression. Le but : <b>progresser</b>.</p>' +
+      '<label>Ton prénom <small>(facultatif)</small><input id="inPrenom" maxlength="30" autocomplete="off" value="' + esc(S.prenom) + '"></label>' +
+      '<label>Ta classe <small>(facultatif)</small><input id="inClasse" maxlength="10" autocomplete="off" value="' + esc(S.classe) + '"></label>' +
+      '<button class="btn big" id="btnStart">Entrar ▶</button></div>' + footer());
+    document.getElementById('btnStart').onclick = function () {
+      S.prenom = document.getElementById('inPrenom').value.trim();
+      S.classe = document.getElementById('inClasse').value.trim() || '5LM3';
+      S.started = true; save(); screenMenu();
+    };
+    bindFooter();
+  }
+
+  function footer() {
+    return '<div class="foot"><a href="#" id="lnkProf">🔒 Prof</a></div>';
+  }
+  function bindFooter() {
+    var l = document.getElementById('lnkProf');
+    if (l) l.onclick = function (e) { e.preventDefault(); screenProfLogin(); };
+  }
+
+  function stampHTML(m, r, idx) {
+    var rot = [-8, 6, -4, 9, -10, 5, -6, 8, -3, 7, -9][idx % 11];
+    if (r && r.stamped) {
+      return '<div class="stamp on" style="transform:rotate(' + rot + 'deg)"><span>VISADO</span><b>' + esc(r.date || '') + '</b></div>';
+    }
+    return '<div class="stamp off"><span>' + (r && r.tries ? pct(r.last / 100) + ' %' : '·') + '</span></div>';
+  }
+
+  function screenMenu() {
+    var n = stampedCount(), tot = G.modules.length, html = '';
+    html += cover('Clase ' + esc(S.classe));
+    html += '<div class="panel"><div class="prog"><div class="progbar"><i style="width:' + pct(n / tot) + '%"></i></div>' +
+      '<span>' + n + ' / ' + tot + ' tampons</span></div>' +
+      '<p class="small">Choisis un thème. Il faut <b>' + G.passPct + ' % de bonnes réponses</b> pour obtenir le tampon.</p></div>';
+    html += '<div class="grid">';
+    G.modules.forEach(function (m, i) {
+      var r = S.mods[m.id];
+      html += '<button class="card' + (r && r.stamped ? ' done' : '') + '" data-id="' + m.id + '">' +
+        '<div class="cemoji">' + m.emoji + '</div><div class="ctxt"><b>' + esc(m.title) + '</b><small>' + esc(m.desc) + ' · ' + modN(m) + ' questions</small>' +
+        (r && r.tries ? '<em>Meilleur score : ' + r.best + ' %</em>' : '') + '</div>' + stampHTML(m, r, i) + '</button>';
+    });
+    var fr = S.mods.final, locked = !allStamped();
+    html += '<button class="card final' + (locked ? ' locked' : '') + (fr && fr.stamped ? ' done' : '') + '" data-id="final">' +
+      '<div class="cemoji">🛂</div><div class="ctxt"><b>Control final</b><small>' +
+      (locked ? 'Se débloque quand tu as tous les tampons.' : G.finalN + ' questions mélangées de toute l’unité') + '</small>' +
+      (fr && fr.tries ? '<em>Meilleur score : ' + fr.best + ' %</em>' : '') + '</div>' + stampHTML(null, fr, 10) + '</button>';
+    html += '</div>';
+    html += '<div class="panel row"><button class="btn" id="btnCode">📋 Mon code résultat</button>' +
+      '<button class="btn ghost" id="btnWho">Tout recommencer à zéro</button></div>' + footer();
+    setScreen(html);
+    var cards = app.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].onclick = function () {
+        var id = this.getAttribute('data-id');
+        if (id === 'final' && !allStamped()) { return; }
+        startQuiz(id);
+      };
+    }
+    document.getElementById('btnCode').onclick = screenCode;
+    var bw = document.getElementById('btnWho');
+    bw.onclick = function () {
+      if (bw.getAttribute('data-sure') !== '1') {
+        bw.setAttribute('data-sure', '1'); bw.textContent = 'Sûr(e) ? Les tampons seront effacés';
+        bw.className = 'btn danger';
+        return;
+      }
+      S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false }; save(); screenWelcome();
+    };
+    bindFooter();
+  }
+
+  function screenCode() {
+    var code = makeCode();
+    setScreen(cover('Clase ' + esc(S.classe)) +
+      '<div class="panel"><h2>Mon code résultat</h2>' +
+      '<p>Recopie ce code et donne-le à ton professeur (ajoute ton prénom si tu ne l’as pas écrit au début) : il montre où tu en es (' + stampedCount() + ' / ' + G.modules.length + ' tampons' +
+      ((S.mods.final && S.mods.final.stamped) ? ' + Control final' : '') + ').</p>' +
+      '<div class="code" id="codeBox">' + esc(code) + '</div>' +
+      '<div class="row"><button class="btn" id="btnCopy">Copier</button><button class="btn ghost" id="btnBack">🏠 Menú principal</button></div>' +
+      '<p class="small">Le code change quand tu gagnes de nouveaux tampons : génère-le à nouveau quand tu as fini.</p></div>');
+    document.getElementById('btnBack').onclick = screenMenu;
+    document.getElementById('btnCopy').onclick = function () {
+      var b = this;
+      try {
+        navigator.clipboard.writeText(code).then(function () { b.textContent = '¡Copiado! ✓'; }, function () { b.textContent = 'Sélectionne et copie à la main'; });
+      } catch (e) { b.textContent = 'Sélectionne et copie à la main'; }
+    };
+  }
+
+  /* ---------- quiz ---------- */
+  function startQuiz(id) {
+    var isFinal = id === 'final', m = isFinal ? null : modById(id);
+    Q = {
+      id: id, isFinal: isFinal,
+      title: isFinal ? 'Control final' : m.title,
+      list: isFinal ? buildFinal() : buildModule(m),
+      i: 0, ok: 0, log: [], answered: false
+    };
+    renderQ();
+  }
+
+  function renderQ() {
+    var q = Q.list[Q.i], N = Q.list.length, html = '';
+    Q.answered = false;
+    html += '<div class="qhead"><button class="btn ghost small" id="btnQuit">🏠 Menú principal</button><span>' + (Q.i + 1) + ' / ' + N + '</span></div>';
+    html += '<div class="qtitle">' + esc(Q.title) + '</div>';
+    html += '<div class="progbar thin"><i style="width:' + pct(Q.i / N) + '%"></i></div>';
+    html += '<div class="qcard">';
+    if (q.ctx) { html += '<div class="ctx">' + q.ctx + '</div>'; }
+    html += '<div class="qtext">' + q.q + '</div>';
+    if (q.t === 'typed') {
+      html += '<input id="ans" class="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí…">' +
+        '<div class="keys">' + ACCENTS.map(function (c) { return '<button class="key" data-c="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="row"><button class="btn ghost" id="btnHint">💡 Indice</button><button class="btn" id="btnOk">Validar</button></div><div id="hint" class="hint"></div>';
+    } else if (q.t === 'mcq') {
+      q.shown = shuffle(q.opts);
+      html += '<div class="opts">' + q.shown.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    } else if (q.t === 'tiles') {
+      q.placed = [];
+      html += '<div class="tilezone" id="tz"></div><div class="tilebank" id="tb"></div>' +
+        '<div class="row"><button class="btn ghost" id="btnClr">Borrar</button><button class="btn" id="btnOk">Validar</button></div>';
+    }
+    else if (q.t === 'match') {
+      q.sel = sample(q.pairs, q.k || 4);
+      q.rights = shuffle(q.sel.map(function (p) { return p[1]; }));
+      html += '<div class="matchgrid"><div id="ml"></div><div id="mr"></div></div>' +
+        '<div class="row"><button class="btn ghost" id="btnClr">Borrar</button><button class="btn" id="btnOk">Validar</button></div>';
+    }
+    html += '<div id="fb"></div></div>';
+    html += '<div class="row"><button class="link" id="btnQuit2">← Volver al menú principal</button></div>';
+    setScreen(html);
+    document.getElementById('btnQuit').onclick = function () { screenMenu(); };
+    document.getElementById('btnQuit2').onclick = function () { screenMenu(); };
+    if (q.t === 'typed') bindTyped(q);
+    else if (q.t === 'mcq') bindMcq(q);
+    else if (q.t === 'match') bindMatch(q);
+    else bindTiles(q);
+  }
+
+  function bindTyped(q) {
+    var inp = document.getElementById('ans');
+    inp.focus();
+    var keys = app.querySelectorAll('.key');
+    for (var i = 0; i < keys.length; i++) {
+      keys[i].onmousedown = function (e) { e.preventDefault(); };
+      keys[i].onclick = function () {
+        if (Q.answered) return;
+        var c = this.getAttribute('data-c'), s = inp.selectionStart || inp.value.length, e = inp.selectionEnd || s;
+        inp.value = inp.value.slice(0, s) + c + inp.value.slice(e);
+        inp.focus(); try { inp.setSelectionRange(s + 1, s + 1); } catch (x) { }
+      };
+    }
+    document.getElementById('btnHint').onclick = function () {
+      var a = q.a[0], h = a.charAt(0);
+      for (var k = 1; k < a.length; k++) { h += a.charAt(k) === ' ' ? ' ' : (/[a-zA-ZáéíóúüñÁÉÍÓÚÑ]/.test(a.charAt(k)) ? ' _' : a.charAt(k)); }
+      document.getElementById('hint').textContent = 'Commence par « ' + a.charAt(0) + ' » · ' + h;
+    };
+    var go = function () {
+      if (Q.answered) return;
+      var v = inp.value;
+      if (!v.trim()) { inp.focus(); return; }
+      var r = checkTyped(q, v);
+      inp.disabled = true;
+      feedback(q, r.ok, v, r.accent ? 'Presque ! Ici l’<b>accent écrit est obligatoire</b>.' : r.note);
+    };
+    document.getElementById('btnOk').onclick = go;
+    inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  }
+
+  function bindMcq(q) {
+    var bs = app.querySelectorAll('.opt');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () {
+        if (Q.answered) return;
+        var k = +this.getAttribute('data-k'), pick = q.shown[k], ok = pick === q.a;
+        for (var j = 0; j < bs.length; j++) {
+          bs[j].disabled = true;
+          if (q.shown[j] === q.a) bs[j].className = 'opt right';
+        }
+        if (!ok) this.className = 'opt wrong';
+        feedback(q, ok, pick, '');
+      };
+    }
+  }
+
+  function bindTiles(q) {
+    var bank = shuffle(q.words.map(function (w, i) { return { w: w, i: i }; }));
+    var placed = [];
+    function draw() {
+      var tz = document.getElementById('tz'), tb = document.getElementById('tb');
+      tz.innerHTML = placed.length ? placed.map(function (o, k) { return '<button class="tile in" data-p="' + k + '">' + esc(o.w) + '</button>'; }).join('') : '<span class="ph">Toca las palabras en orden…</span>';
+      tb.innerHTML = bank.map(function (o, k) { return '<button class="tile" data-b="' + k + '">' + esc(o.w) + '</button>'; }).join('');
+      if (Q.answered) return;
+      var t1 = tz.querySelectorAll('.tile'), t2 = tb.querySelectorAll('.tile'), k;
+      for (k = 0; k < t1.length; k++) {
+        t1[k].onclick = function () { var p = +this.getAttribute('data-p'); bank.push(placed.splice(p, 1)[0]); draw(); };
+      }
+      for (k = 0; k < t2.length; k++) {
+        t2[k].onclick = function () { var b = +this.getAttribute('data-b'); placed.push(bank.splice(b, 1)[0]); draw(); };
+      }
+    }
+    draw();
+    document.getElementById('btnClr').onclick = function () { if (Q.answered) return; bank = bank.concat(placed); placed = []; draw(); };
+    document.getElementById('btnOk').onclick = function () {
+      if (Q.answered || !placed.length) return;
+      var words = placed.map(function (o) { return o.w; });
+      feedback(q, checkTiles(q, words), words.join(' '), '');
+    };
+  }
+
+  function bindMatch(q) {
+    var n = q.sel.length, map = [], selL = null, i;
+    for (i = 0; i < n; i++) map.push(-1);
+    function draw() {
+      var ml = document.getElementById('ml'), mr = document.getElementById('mr'), h1 = '', h2 = '', j;
+      for (i = 0; i < n; i++) {
+        var cl = 'm c' + i + (selL === i ? ' sel' : '') + (map[i] !== -1 ? ' pair' : '');
+        h1 += '<button class="' + cl + '" data-l="' + i + '">' + esc(q.sel[i][0]) + '</button>';
+      }
+      for (j = 0; j < n; j++) {
+        var owner = map.indexOf(j), c2 = 'm' + (owner !== -1 ? ' pair c' + owner : '');
+        h2 += '<button class="' + c2 + '" data-r="' + j + '">' + esc(q.rights[j]) + '</button>';
+      }
+      ml.innerHTML = h1; mr.innerHTML = h2;
+      if (Q.answered) return;
+      var bl = ml.querySelectorAll('button'), br = mr.querySelectorAll('button'), k;
+      for (k = 0; k < bl.length; k++) {
+        bl[k].onclick = function () {
+          var x = +this.getAttribute('data-l');
+          if (map[x] !== -1) { map[x] = -1; selL = x; } else { selL = x; }
+          draw();
+        };
+      }
+      for (k = 0; k < br.length; k++) {
+        br[k].onclick = function () {
+          var y = +this.getAttribute('data-r'), o = map.indexOf(y);
+          if (selL === null) { if (o !== -1) { map[o] = -1; } draw(); return; }
+          if (o !== -1) map[o] = -1;
+          map[selL] = y; selL = null; draw();
+        };
+      }
+    }
+    draw();
+    document.getElementById('btnClr').onclick = function () { if (Q.answered) return; for (i = 0; i < n; i++) map[i] = -1; selL = null; draw(); };
+    document.getElementById('btnOk').onclick = function () {
+      if (Q.answered) return;
+      if (map.indexOf(-1) !== -1) { return; }
+      var ok = true, given = [];
+      for (i = 0; i < n; i++) {
+        if (q.rights[map[i]] !== q.sel[i][1]) ok = false;
+        given.push(q.sel[i][0] + ' → ' + q.rights[map[i]]);
+      }
+      q.a = q.sel.map(function (p) { return p[0] + ' → ' + p[1]; }).join(' · ');
+      Q.answered = false;
+      feedback(q, ok, given.join(' · '), '');
+    };
+  }
+
+  var GOOD = ['¡Muy bien!', '¡Perfecto!', '¡Genial!', '¡Eso es!', '¡Excelente!'];
+  var BAD = ['Casi… ¡ánimo!', 'No pasa nada.', 'Mira la corrección.', 'Sigue así, ¡tú puedes!'];
+  function feedback(q, ok, given, note) {
+    Q.answered = true;
+    if (ok) Q.ok++;
+    var shown = q.a instanceof Array ? q.a.slice(0, 2).join(' / ') : q.a;
+    Q.log.push({ q: q.q, ok: ok, shown: shown, given: given });
+    var fb = document.getElementById('fb'), h = '';
+    h += '<div class="fb ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? '✓ ' + GOOD[Math.floor(Math.random() * GOOD.length)] : '✗ ' + BAD[Math.floor(Math.random() * BAD.length)]) + '</b>';
+    if (!ok) h += '<div>Respuesta correcta : <b class="corr">' + esc(shown) + '</b></div>';
+    if (!ok && note) h += '<div class="small">' + note + '</div>';
+    if (ok && note) h += '<div class="small">Attention à l’orthographe : <b>' + esc(note) + '</b></div>';
+    if (q.ex) h += '<div class="ex">' + q.ex + '</div>';
+    h += '</div><div class="row"><button class="btn big" id="btnNext">' + (Q.i + 1 < Q.list.length ? 'Siguiente ▶' : 'Ver resultado ▶') + '</button></div>';
+    fb.innerHTML = h;
+    var nb = document.getElementById('btnNext');
+    nb.onclick = function () { if (Q.i + 1 < Q.list.length) { Q.i++; renderQ(); } else { screenResult(); } };
+    nb.focus();
+  }
+
+  function screenResult() {
+    var N = Q.list.length, p = Q.ok / N, score = pct(p);
+    var passed = score >= G.passPct, rec = S.mods[Q.id] || { best: 0, stamped: false, tries: 0, last: 0 };
+    var first = passed && !rec.stamped;
+    rec.tries++; rec.last = score; if (score > rec.best) rec.best = score;
+    if (passed && !rec.stamped) { rec.stamped = true; var d = new Date(); rec.date = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
+    S.mods[Q.id] = rec; save();
+    var msg = score >= 90 ? '¡Excelente! Dominas este tema.' : passed ? '¡Muy bien! Tema validado.' : score >= 50 ? 'Casi lo tienes. Mira tus errores y vuelve a intentarlo.' : 'No pasa nada : esto es aprender. Relee la corrección y reintenta.';
+    var html = '<div class="panel center"><h2>' + esc(Q.title) + '</h2>';
+    html += '<div class="bigscore ' + (passed ? 'ok' : 'ko') + '">' + Q.ok + ' / ' + N + ' <small>(' + score + ' %)</small></div>';
+    if (passed) html += '<div class="stamp on big" style="transform:rotate(-7deg)"><span>VISADO</span><b>' + esc(rec.date) + '</b></div>';
+    html += '<p class="msg">' + msg + '</p>';
+    if (first) html += '<p class="small">🎉 Nouveau tampon dans ton pasaporte !</p>';
+    if (Q.isFinal && passed) html += '<p class="msg"><b>🏆 ¡Pasaporte completo! Génère ton code résultat et montre-le à ton professeur.</b></p>';
+    html += '</div>';
+    var wrong = Q.log.filter(function (l) { return !l.ok; });
+    if (wrong.length) {
+      html += '<div class="panel"><h3>À revoir</h3><ul class="rev">' + wrong.map(function (l) {
+        return '<li><div>' + l.q + '</div><div class="small">Tu as écrit : <i>' + esc(l.given) + '</i></div><div>→ <b class="corr">' + esc(l.shown) + '</b></div></li>';
+      }).join('') + '</ul></div>';
+    }
+    html += '<div class="panel row"><button class="btn" id="btnAgain">↻ Reintentar</button><button class="btn ghost" id="btnMenu">Menú</button><button class="btn ghost" id="btnCode2">Código</button></div>';
+    setScreen(html);
+    var id = Q.id;
+    document.getElementById('btnAgain').onclick = function () { startQuiz(id); };
+    document.getElementById('btnMenu').onclick = screenMenu;
+    document.getElementById('btnCode2').onclick = screenCode;
+  }
+
+  /* ---------- zone prof ---------- */
+  function screenProfLogin() {
+    setScreen(cover('Zone professeur') + '<div class="panel"><label>Mot de passe<input id="pw" type="password" autocomplete="off"></label><div id="pwErr" class="err"></div>' +
+      '<div class="row"><button class="btn" id="pwGo">Entrer</button><button class="btn ghost" id="pwBack">← Volver</button></div></div>');
+    var go = function () {
+      if (document.getElementById('pw').value === PASS) { screenProf(); }
+      else { document.getElementById('pwErr').textContent = 'Mot de passe incorrect.'; }
+    };
+    document.getElementById('pwGo').onclick = go;
+    document.getElementById('pw').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    document.getElementById('pwBack').onclick = function () { S.started ? screenMenu() : screenWelcome(); };
+  }
+  function screenProf() {
+    setScreen(cover('Zone professeur') + '<div class="panel"><h2>Vérifier un code élève</h2>' +
+      '<input id="cin" class="ans" placeholder="PRENOM-5LM3-' + G.tag + '-…" autocomplete="off">' +
+      '<div class="row"><button class="btn" id="cGo">Vérifier</button></div><div id="cOut"></div></div>' +
+      '<div class="panel"><h3>Cet appareil</h3><p class="small">Tampons enregistrés ici pour <b>' + esc(S.prenom || '(sans nom)') + '</b> : ' + stampedCount() + ' / ' + G.modules.length + '.</p>' +
+      '<div class="row"><button class="btn danger" id="cReset">Effacer toutes les données de cet appareil</button><button class="btn ghost" id="cBack">← Volver</button></div></div>');
+    document.getElementById('cGo').onclick = function () {
+      var d = decodeCode(document.getElementById('cin').value), out = document.getElementById('cOut');
+      if (!d) { out.innerHTML = '<div class="fb bad">Format de code non reconnu.</div>'; return; }
+      var list = G.modules.map(function (m, i) { return '<li>' + (d.bits.charAt(i) === '1' ? '✅' : '⬜') + ' ' + esc(m.title) + '</li>'; });
+      list.push('<li>' + (d.bits.charAt(G.modules.length) === '1' ? '✅' : '⬜') + ' Control final</li>');
+      out.innerHTML = '<div class="fb ' + (d.valid ? 'good' : 'bad') + '"><b>' + (d.valid ? '✓ Code valide' : '✗ Code invalide (somme de contrôle incorrecte)') + '</b>' +
+        '<div>Élève : <b>' + esc(d.prenom) + '</b> · ' + esc(d.classe) + ' · unité ' + esc(d.tag) + '</div>' +
+        '<div>Moyenne des meilleurs scores : <b>' + esc(d.avg) + ' %</b> · généré le ' + esc(d.date.slice(0, 2) + '/' + d.date.slice(2)) + '</div><ul class="rev">' + list.join('') + '</ul></div>';
+    };
+    document.getElementById('cBack').onclick = function () { S.started ? screenMenu() : screenWelcome(); };
+    var rb = document.getElementById('cReset');
+    rb.onclick = function () {
+      if (rb.getAttribute('data-sure') !== '1') { rb.setAttribute('data-sure', '1'); rb.textContent = 'Confirmer l’effacement'; return; }
+      S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false }; save(); screenWelcome();
+    };
+  }
+
+  /* ---------- démarrage ---------- */
+  load();
+  window.__pasaporte = { getQ: function () { return Q; }, checkTyped: checkTyped, checkTiles: checkTiles, norm: norm, G: G, makeCode: makeCode, decodeCode: decodeCode, buildModule: buildModule, buildFinal: buildFinal };
+  if (S.started) screenMenu(); else screenWelcome();
+})();
+
+</script></body></html>
